@@ -289,6 +289,8 @@ export default {
 
     // ---- public submit ----
     if (url.pathname === '/submit' && request.method === 'POST') {
+      // CTF ended Sep 24, 2026. Delete this line to reopen.
+      return json({ error: 'submissions are closed' }, 410, env);
       let data;
       try {
         data = await request.json();
