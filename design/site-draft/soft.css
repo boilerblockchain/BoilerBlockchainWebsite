@@ -64,4 +64,90 @@ main .mg{gap:40px 32px}main .mg a,main .mg a:hover{background:none}.mg img{borde
 #hcards .card img,#hcards .card canvas{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin-bottom:18px}#hcards .card canvas{background:#171027}
 #hcards .card h3{font-size:26px;line-height:1.12;text-wrap:balance}
 
-footer{margin-top:96px}body:has(#v-join:not([hidden])) footer{margin-top:0}
+
+
+/* Education: next semester */
+.soon{text-align:center;background:#20163a;border-radius:12px;margin:16px 40px 40px;padding:72px 32px}@media(max-width:820px){.soon{margin:20px 20px 24px;padding:44px 20px}}.soon h2{margin:0 0 16px;text-wrap:balance}.soon p{font-size:20px;line-height:1.45;color:#b7a9d6;margin:0 auto;text-wrap:balance}.soon a{color:#f1edf9;font-weight:600;text-decoration:underline;text-underline-offset:4px}.soon a:hover{color:#cdb8f8}
+
+/* executive board */
+.tm.ld{grid-template-columns:repeat(7,minmax(0,1fr));gap:28px 16px}
+.pn{display:flex;align-items:center;gap:8px;margin-top:12px}.tm.ld .pn b{margin:0;font-size:17px}.pn a{display:block;padding:4px;margin:-4px;color:#b7a9d6}.pn a:hover{color:#f1edf9}.pn svg{display:block;width:16px;height:16px}
+.pp>span{display:block;margin-top:4px;font-size:15px;line-height:1.3;color:#b79cf0}
+@media(max-width:1200px){.tm.ld{grid-template-columns:repeat(5,1fr)}}@media(max-width:820px){.tm.ld{grid-template-columns:repeat(3,1fr);gap:22px 12px}}@media(max-width:560px){.tm.ld{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* landing hero: words and cubes side by side, stacked and centred on narrow screens */
+.bh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:32px 48px;height:auto;min-height:calc(100svh - 86px);max-height:none;padding:40px clamp(20px,5vw,80px)}
+.bh .tx{position:static;grid-column:1;grid-row:1}
+.bh canvas{position:static;grid-column:2;grid-row:1;justify-self:center;width:min(100%,600px,82svh);height:auto}
+@media(max-width:820px){.bh{grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;text-align:center;height:auto;gap:28px;padding:24px 20px 40px}
+.bh .tx{grid-row:2}.bh p{margin-inline:auto}
+.bh canvas{grid-column:1;grid-row:1;width:min(76vw,380px,36svh)}
+.bh{gap:20px;padding:8px 20px 32px}.bh h1{margin-bottom:16px}.bh p{font-size:18px;margin-bottom:20px}}
+
+/* About, Find us: one line, then even 3 by 2, then 2 by 3 */
+.fs .fu{flex-wrap:nowrap;gap:min(48px,3vw)}.fs .fu a{font-size:min(38px,2.65vw);gap:.35em}
+@media(max-width:700px){.fs .fu{display:grid;grid-template-columns:repeat(3,max-content);gap:18px 36px}.fs .fu a{font-size:22px;letter-spacing:-.02em;gap:11px}.fs .fu svg{width:22px;height:22px}}
+@media(max-width:500px){.fs .fu{grid-template-columns:repeat(2,max-content);gap:18px 40px}}
+@media(max-width:360px){.pjh{flex-wrap:wrap}}
+
+/* footer: same arrangement at every width, only the sizes change */
+
+
+.ju h2{font-size:clamp(34px,3.600vw,52px);line-height:1.05;letter-spacing:-.03em;margin:0 0 20px}.ju .btn{display:inline-flex;align-items:center;gap:10px}.ju .btn svg{width:20px;height:20px;flex:none}
+
+
+
+@media(max-width:820px){}
+@media(max-width:570px){}
+/* Join and About: just the one row */
+
+@media(max-width:820px){}
+@media(max-width:570px){}
+
+/* team names: room for both icons beside the name */
+.pn{flex-wrap:wrap}
+@media(min-width:821px){.tm.ld .pn b{font-size:clamp(14px,1.28vw,17px)}.pn{gap:6px}}
+
+/* menu button on small screens */
+header nav{display:contents}header .mb{display:none}@media(min-width:821px) and (max-width:920px){header{flex-wrap:nowrap;column-gap:20px;white-space:nowrap}}
+@media(max-width:820px){
+header{position:relative;z-index:30;flex-wrap:nowrap;gap:0 8px;padding:12px 20px}header::after{display:none}
+header .btn{order:1}header .mb{order:2;display:grid;place-items:center;width:44px;height:44px;margin-right:-11px;padding:0;border:0;background:none;color:#f1edf9;cursor:pointer}
+.mb i,.mb i::before,.mb i::after{display:block;width:22px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s,background-color .2s}.mb i{position:relative}.mb i::before,.mb i::after{content:"";position:absolute;left:0}.mb i::before{top:-7px}.mb i::after{top:7px}
+.op .mb i{background:none}.op .mb i::before{background:#f1edf9;transform:translateY(7px) rotate(45deg)}.op .mb i::after{background:#f1edf9;transform:translateY(-7px) rotate(-45deg)}
+header nav{display:none;position:absolute;left:0;right:0;top:100%;padding:8px 20px 24px;background:#0c0717;border-bottom:1px solid #2a1f45;box-shadow:0 24px 40px #05030b99}header.op nav{display:grid}
+header nav a:not(.b):not(.btn){font-size:24px;font-weight:600;letter-spacing:-.02em;padding:11px 0}}
+@media(prefers-reduced-motion:reduce){.mb i,.mb i::before,.mb i::after{transition:none}}
+/* landing hero on tall screens: graphic right, words left */
+@media(max-width:820px){.bh{justify-items:start;text-align:left}.bh p{margin-inline:0}.bh canvas{justify-self:end}}
+/* pitch links never break in the middle */
+.pch{container-type:inline-size}.pch>*{grid-template-columns:minmax(0,1fr) auto}.pl{display:flex;gap:10px 24px;white-space:nowrap}
+@container (max-width:660px){.pch>*{grid-template-columns:1fr;row-gap:12px}.pl{padding-left:56px}}
+@container (max-width:360px){.pl{gap:10px 18px;font-size:16px}}
+/* popup photos: always the whole picture */
+.gal.n1 img{max-height:none;object-fit:contain}
+@media(min-width:821px){.gal img{flex:none;max-width:100%}.gal.n1 img{flex:none;width:auto;height:auto;max-width:100%;max-height:68vh}}
+@container (max-width:300px){.pl{gap:10px 14px;font-size:15px}}
+
+/* landing rows: same picture shape at every width, so the crop never changes */
+.v img{height:auto;aspect-ratio:2.35}
+
+/* footer */
+.ft{margin-top:96px;border-top:1px solid var(--ln);padding:64px 40px 32px}
+.ft .top2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px}
+.ft .br{display:flex;align-items:center;gap:16px;font-size:clamp(28px,3vw,36px);font-weight:700;letter-spacing:-.03em;color:#f1edf9}
+.ft .br img{width:60px;height:60px}
+.ft p{margin:18px 0 0;font-size:19px;color:#b7a9d6}
+.ft .fsoc{display:flex;margin:0 -12px 0 auto}
+.ft .fsoc a{display:block;padding:10px 12px;color:#cfc6e4}
+.ft .fsoc a:hover,.ft nav a:hover{color:#b79cf0}
+.ft .fsoc svg{display:block;width:26px;height:26px}
+.ft nav{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 24px;margin-top:56px}
+.ft h4{margin:0 0 12px;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:#b79cf0}
+.ft nav a{display:block;width:fit-content;padding:6px 0;font-size:18px;color:#cfc6e4}
+.ft .cp{margin-top:56px;padding-top:28px;border-top:1px solid var(--ln);font-size:14px;letter-spacing:.06em;color:#8d83a6}
+body:has(#v-join:not([hidden])) .ft{margin-top:0}
+@media(max-width:820px){.ft{padding:44px 20px 28px}.ft nav{margin-top:40px}.ft .cp{margin-top:40px}}
+@media(max-width:640px){.ft .br img{width:48px;height:48px}.ft .fsoc{width:100%;justify-content:flex-end;margin-left:0;margin-right:-8px;width:calc(100% + 8px)}.ft .fsoc a{padding:10px 8px}.ft .fsoc svg{width:24px;height:24px}}
+@media(max-width:480px){.ft nav{grid-template-columns:1fr 1fr}.ft nav a{font-size:17px}}
+@media(max-width:360px){.ft .fsoc a{padding:10px 6px}.ft .fsoc svg{width:21px;height:21px}}
