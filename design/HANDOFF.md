@@ -25,7 +25,7 @@
 - Draft: `design/site-draft/index.html` and `soft.css` (static, one file with hash routes). Open `index.html` in a browser.
 - Branch: `website-redesign`. Nothing here is part of the live site.
 - Commentable copy: https://claude.ai/artifact/JRbPkmGpuUVx18ugNu73HL
-- Preview deploy: https://boiler-blockchain-redesign.vercel.app (behind the branch: it does not have the newest footer yet).
+- Preview deploy: https://boiler-blockchain-redesign.vercel.app
 - Earlier decisions: `design/README.md`. Its font and style notes describe the current draft, so the notes above take priority.
 
 ## Also open
