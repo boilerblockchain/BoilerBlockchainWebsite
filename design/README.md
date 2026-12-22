@@ -1,0 +1,21 @@
+# Website redesign
+
+Design drafts for the new Boiler Blockchain site. Nothing here is part of the live site yet.
+
+- `site-draft/index.html`: the current draft. Open it in a browser. Landing page plus Education, DeFi, Development and Operations.
+- `explorations/`: earlier ideas, kept for reference.
+
+## Decisions so far
+
+- Near-black background, purple accents, bold Swiss-style type (Inter Tight).
+- Hero: the logo's three cubes made of small squares. The cubes stay still; only light moves across them.
+- Landing order: hero, numbers, partners (two rows that slide with scrolling), verticals, photo slideshow, Join.
+- The hash code warp is used only in the Join section.
+- Only the executive board is listed as people.
+- **Do not change the pickleball tournament.** It shares the theme, nav and footer with the rest of the site, so it needs its own copy of the current styles before the redesign is built.
+
+## Still to do
+
+- Fill in everything in [BRACKETS].
+- Add the board, club updates and publications (Medium first, then X).
+- Build the design in `src/`.
