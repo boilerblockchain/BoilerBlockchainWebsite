@@ -32,4 +32,4 @@
 
 - Education page says details for Spring 2027 are coming soon.
 - The draft has not been built into `src/` yet.
-- **Do not change the pickleball tournament.** It shares the theme, nav and footer with the rest of the site, so give it its own copy of the current styles before building the redesign.
+- **Do not change the pickleball tournament** (https://www.boilerblockchain.org/pickleball). It stays static, as it is. It shares the theme, nav and footer with the rest of the site, so give it its own copy of the current styles before building the redesign.
