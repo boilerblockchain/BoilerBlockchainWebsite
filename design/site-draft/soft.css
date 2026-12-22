@@ -63,3 +63,5 @@ main .mg{gap:40px 32px}main .mg a,main .mg a:hover{background:none}.mg img{borde
 /* hackathon pictures */
 #hcards .card img,#hcards .card canvas{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin-bottom:18px}#hcards .card canvas{background:#171027}
 #hcards .card h3{font-size:26px;line-height:1.12;text-wrap:balance}
+
+footer{margin-top:96px}body:has(#v-join:not([hidden])) footer{margin-top:0}
