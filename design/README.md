@@ -2,7 +2,7 @@
 
 Design drafts for the new Boiler Blockchain site. Nothing here is part of the live site yet.
 
-- `site-draft/index.html`: the current draft. Open it in a browser. Landing page plus Education, DeFi, Development and Operations.
+- `site-draft/index.html`: the current draft. Open it in a browser. Home, Development, DeFi, Education, Operations, About and Join, all in one file (styles also in `soft.css`).
 - `explorations/`: earlier ideas, kept for reference.
 
 ## Decisions so far
@@ -16,6 +16,5 @@ Design drafts for the new Boiler Blockchain site. Nothing here is part of the li
 
 ## Still to do
 
-- Fill in everything in [BRACKETS].
-- Add the board, club updates and publications (Medium first, then X).
+- Add the Spring 2027 callout details, the team application link and club updates.
 - Build the design in `src/`.
