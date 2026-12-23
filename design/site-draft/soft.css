@@ -151,3 +151,4 @@ body:has(#v-join:not([hidden])) .ft{margin-top:0}
 @media(max-width:640px){.ft .br img{width:48px;height:48px}.ft .fsoc{width:100%;justify-content:flex-end;margin-left:0;margin-right:-8px;width:calc(100% + 8px)}.ft .fsoc a{padding:10px 8px}.ft .fsoc svg{width:24px;height:24px}}
 @media(max-width:480px){.ft nav{grid-template-columns:1fr 1fr}.ft nav a{font-size:17px}}
 @media(max-width:360px){.ft .fsoc a{padding:10px 6px}.ft .fsoc svg{width:21px;height:21px}}
+.slides.nat figure{width:min-content}
