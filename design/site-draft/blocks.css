@@ -1,0 +1,15 @@
+/* Layout and motion for the block design. Colors come from themes/protocol.css. */
+:root{--hh:69px;--edge:rgba(167,139,250,.32)}
+body{letter-spacing:-.02em;line-height:1.5}
+h1,h2,h3,.pcard b,.ft .br,.pi2 a,.tm.ld .pn b{font-weight:500!important;letter-spacing:-.035em!important}
+h2{font-size:clamp(32px,3.6vw,54px);line-height:1.04}
+:focus-visible{outline:2px solid #A78BFA!important;outline-offset:3px}
+#v-home,main{overflow-x:clip}
+body{background:var(--bg) radial-gradient(circle at 1px 1px,rgba(167,139,250,.2) 1px,transparent 1.2px) 0 0/34px 34px}
+
+/* header */
+header{padding:12px 28px!important}
+header .b{font-weight:600}
+header nav#nav a{font-size:15px}
+header nav#nav a::after{height:4px;width:4px;right:auto;left:calc(50% - 2px);bottom:0;transform:scale(0);transform-origin:center}
+header nav#nav a:hover::after{transform:scale(0)}header nav#nav a[aria-current]::after{transform:scale(1)}

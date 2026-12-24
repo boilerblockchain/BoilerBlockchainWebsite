@@ -181,7 +181,7 @@ const find=k=>document.querySelector('#v-about .rail '+k)||x.querySelector(k);
 q('.pst').replaceChildren(...[...e.x.map(k=>find('a.tw[href$="'+k+'"]')),...e.i.map(k=>{const n=find('a[href*="/p/'+k+'/"]');return n&&n.closest('.ip')})].filter(Boolean).map(n=>moreBtn(n.cloneNode(true))));
 d.showModal();d.scrollTop=0;document.documentElement.style.overflow='hidden'};
 q('.cl2').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target==d)d.close()});d.addEventListener('close',()=>document.documentElement.style.overflow='');addEventListener('hashchange',()=>d.open&&d.close())
-}</script><link id="theme-css" rel="stylesheet" href="themes/protocol.css?v=3"><script>{
+}</script><link id="theme-css" rel="stylesheet" href="themes/protocol.css?v=3"><link rel="stylesheet" href="blocks.css"><script>{
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* 1. Delegated pointer spotlight on matrix cards */
 const SPOT='.pcard,.pw2 article,.nums>div,main .mg a';
