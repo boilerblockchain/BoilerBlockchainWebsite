@@ -231,6 +231,13 @@ for (const c of document.querySelectorAll('canvas[data-art]')) {
   requestAnimationFrame(loop);
 }
 
+/* ---------- The event chain fills in as you scroll ---------- */
+const chain = document.querySelector('.pw2');
+if (chain && !calm) {
+  const move = () => { const b = chain.getBoundingClientRect(); if (b.height) chain.style.setProperty('--fill', clamp((innerHeight * .6 - b.top) / b.height)); };
+  addEventListener('scroll', move, { passive: true }); addEventListener('resize', move); addEventListener('hashchange', () => requestAnimationFrame(move)); move();
+}
+
 /* ---------- Research articles: one row, moved with the arrows ---------- */
 const row = document.querySelector('.mg');
 if (row) {
