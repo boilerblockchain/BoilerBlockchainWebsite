@@ -140,3 +140,29 @@ main .mg small{font-size:14px!important;color:#c4b5fd!important}main .mg h3{font
 .pw2 img{border:0!important;border-radius:0}.pw2 h3,.pw2 p{padding-inline:12px}.pw2 article>p:last-child{padding-bottom:14px;font-size:17px;color:#c3bcd6}
 .pw2 .tg,#evd .tg{font-size:15px!important;color:#c4b5fd!important}
 .pi2{border:0!important}.pi2 h3{font-size:18px!important}
+
+/* ---------- about ---------- */
+.tm.ld{grid-template-columns:repeat(4,1fr);gap:44px 24px}
+.pp>a:first-child{display:block}
+.pp img{border:0!important;border-radius:0!important;filter:none!important}
+.pp:hover>a:first-child{background:#a78bfa!important}
+.pn a{display:inline-grid;place-items:center;min-width:32px;min-height:32px;margin:-6px 0}
+.pp>span{font-size:16px!important;color:#c4b5fd!important}
+:is(#v-about,#evd) .tw{height:auto!important}
+
+/* ---------- join ---------- */
+.jn{max-width:none!important;margin:0!important;padding:20px 40px 120px!important;display:grid;grid-template-columns:5fr 7fr;gap:72px 64px;align-items:start}
+.jn h2{font-size:clamp(28px,2.8vw,42px)!important;color:#fff!important;letter-spacing:-.04em!important;margin:0 0 22px!important}
+.meet{padding:30px 30px 32px!important;position:sticky;top:calc(var(--hh) + 24px)}.meet p{font-size:22px!important;color:#fff}.meet .mu{color:#c4b5fd!important}
+.jn ol{border:0!important}
+.jn ol li{display:block!important;position:relative;border:0!important;padding:0 0 44px 64px!important}
+.jn ol li::before{content:counter(jn-step)!important;position:absolute!important;left:0!important;top:-4px!important;width:38px!important;height:38px!important;display:grid;place-items:center;padding:0!important;font-size:17px!important;font-weight:500!important;color:#fff!important;background:#5B21B6!important;--n:3px;clip-path:var(--cut)}
+.jn ol li:not(:last-child)::after{content:"";display:block!important;position:absolute;left:16px;top:42px;bottom:10px;width:6px;background:repeating-linear-gradient(#5B21B6 0 6px,transparent 6px 14px)}
+.jn ol li h3{font-size:26px;margin-bottom:6px}.jn ol li p{font-size:18px;max-width:34em}
+.find{grid-column:1/-1}
+
+/* ---------- footer ---------- */
+.ft{background:#0b0716!important;padding-top:84px!important}
+.ft .top2 p{font-weight:500;font-size:clamp(40px,7.4vw,118px)!important;line-height:1;letter-spacing:-.055em;color:#fff!important;margin:28px 0 24px!important;max-width:none!important}
+.ft h4{font-size:15px!important;font-weight:500!important}
+.ft .top2{flex-wrap:wrap}
