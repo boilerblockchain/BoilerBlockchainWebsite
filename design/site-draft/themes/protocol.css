@@ -131,7 +131,7 @@ textarea:focus-visible {
 .cform textarea,
 .soc a,
 .dc {
-  border-radius: 0 !important;
+  border-radius: 14px !important;
 }
 
 .slides img,
@@ -152,7 +152,7 @@ textarea:focus-visible {
 .tw .pi,
 .ip .im,
 .car .rail a.ig.ig {
-  border-radius: 2px !important;
+  border-radius: 9px !important;
 }
 
 /* Buttons — Uppercase JetBrains Mono with razor 1px border & clean invert
@@ -1246,7 +1246,7 @@ a.card:hover h3 {
   background: var(--surface) !important;
   color: var(--ink) !important;
   border: 1px solid var(--ln) !important;
-  border-radius: 0 !important;
+  border-radius: 14px !important;
   padding: 20px !important;
   width: min(390px, 84vw);
   height: 430px;
@@ -1275,7 +1275,7 @@ a.card:hover h3 {
 :is(#v-about, #evd) .tw .wh > img {
   width: 40px;
   height: 40px;
-  border-radius: 2px !important;
+  border-radius: 9px !important;
   border: 1px solid var(--ln-strong);
   background: var(--bg);
 }
@@ -1318,7 +1318,7 @@ a.card:hover h3 {
 :is(#v-about, #evd) .tw .pi,
 :is(#v-about, #evd) .rail .tw .pi {
   border: 1px solid var(--ln) !important;
-  border-radius: 2px !important;
+  border-radius: 9px !important;
 }
 
 :is(#v-about, #evd) .tw .dt,
@@ -1341,7 +1341,7 @@ a.card:hover h3 {
   letter-spacing: -0.02em;
   text-transform: none;
   border: 1px solid var(--ln-strong) !important;
-  border-radius: 0 !important;
+  border-radius: 14px !important;
   color: var(--ink) !important;
   padding: 9px 14px;
   background: var(--bg);
@@ -1359,7 +1359,7 @@ a.card:hover h3 {
   background: var(--surface) !important;
   color: var(--ink) !important;
   border: 1px solid var(--ln) !important;
-  border-radius: 0 !important;
+  border-radius: 14px !important;
   font-family: var(--font-body);
   font-size: 14px;
   line-height: 1.5;
