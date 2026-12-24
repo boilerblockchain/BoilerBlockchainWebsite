@@ -131,4 +131,61 @@ if (facts) {
   if (!calm) { later(facts, () => { t0 = performance.now() + 250; }, '0px'); run(facts, n => { if (all[0].q && (n - t0 < 1500 || all.some(o => o.mouse.a > .02 || o.mouse.to) || n - last > 60)) { last = n; paint(n); } }); }
 }
 
+/* ---------- Home page: the train. It pulls in once, then stays put. ---------- */
+const yard = document.querySelector('.train');
+if (yard) {
+  const cv = yard.querySelector('canvas'), g = cv.getContext('2d'), eng = yard.querySelector('.eng'), cars = [...yard.querySelectorAll('.wagon')];
+  const wheels = [[20, 53, 5], [31, 53, 5], [45, 49, 9], [63, 49, 9], [81, 50, 8]], body = [];
+  const part = (x, y) => {
+    if (x >= 0 && x < 11 && y >= 46 && y < 57 && x >= 57 - y - 1) return (x + y) % 3 ? 1 : 0;             /* pilot */
+    if (x >= 4 && x < 9 && y >= 24 && y < 31) return 0;                                                     /* lamp */
+    if (y >= 5 && y < 8 && x >= 13 && x < 27) return 0;                                                     /* chimney lip */
+    if (y >= 8 && y < 22 && x >= 16 && x < 24) return x < 18 ? 0 : 2;
+    if ((x - 38) ** 2 / 20 + (y - 21) ** 2 / 34 < 1 && y < 22) return y < 17 ? 0 : 1;                       /* domes */
+    if ((x - 53) ** 2 / 14 + (y - 21) ** 2 / 20 < 1 && y < 22) return y < 18 ? 0 : 1;
+    if (y >= 4 && y < 8 && x >= 62 && x < 94) return 0;                                                     /* cab roof */
+    if (x >= 66 && x < 91 && y >= 8 && y < 44) { if (x >= 71 && x < 86 && y >= 13 && y < 26) return x == 71 || x == 85 || y == 13 || y == 25 ? 0 : -1; return x < 68 ? 0 : 2; }
+    if (x >= 9 && x < 66 && y >= 22 && y < 41) { if (x < 12 || x == 30 || x == 48 || y == 22) return 0; const d = (y - 22) / 19 + (rnd(x, y) - .5) * .35; return d < .22 ? 0 : d < .62 ? 1 : 2; } /* boiler */
+    if (x >= 11 && x < 91 && y >= 41 && y < 45) return y == 41 ? 0 : 2;                                      /* frame */
+    return -1;
+  };
+  for (let y = 0; y < 58; y++) for (let x = 0; x < 94; x++) { if (wheels.some(([a, b, r]) => Math.hypot(x - a, y - b) <= r)) continue; const c = part(x, y); if (c >= 0) body.push([x, y, c]); }
+  let W = 0, H = 0, t0 = null, last = 0;
+
+  const wheel = (cx, cy, R, rot, n = 5) => {
+    const s = R / (n + .5);
+    for (let y = -n; y <= n; y++) for (let x = -n; x <= n; x++) {
+      const r = Math.hypot(x, y); if (r > n + .5) continue;
+      const a = Math.atan2(y, x) - rot, on = r > n - .9 || r < 1.2 || Math.min(Math.abs(r * Math.sin(a)), Math.abs(r * Math.cos(a))) < .75;
+      g.fillStyle = COL[on ? 0 : 2]; const z = s * (on ? .86 : .45); g.fillRect(cx + x * s - z / 2, cy + y * s - z / 2, z, z);
+    }
+  };
+  function paint(n) {
+    if (!eng.offsetWidth) return; /* another page is showing */
+    const T = calm ? 1 : t0 === null ? 0 : clamp((n - t0) / 1300), off = (1 - out(T)) * W, time = calm ? 3 : n / 1000;
+    g.clearRect(0, 0, W, H);
+    const small = W < 821, Rw = small ? 13 : 19, rows = [...new Set(cars.map(c => c.offsetTop + c.offsetHeight))], alone = cars[0].offsetTop >= eng.offsetTop + eng.offsetHeight;
+    const q = eng.offsetWidth / 94, ground = alone ? eng.offsetTop + eng.offsetHeight : rows[0] + Rw * 1.25, ex = eng.offsetLeft + off, ey = ground - 58 * q;
+    for (const y of [...(alone ? [ground] : []), ...rows.map(r => r + Rw * 1.25)]) { g.fillStyle = COL[2]; g.fillRect(0, y, W, 3); g.fillStyle = COL[3]; for (let x = 0; x < W; x += 24) g.fillRect(x, y + 6, 11, 4); }
+    /* smoke: soft puffs of blocks that swell and fade */
+    for (let i = 0; i < 9; i++) {
+      const h = (time * .13 + i / 9) % 1, r = q * (3 + h * 11), px = ex + 20 * q + h * q * 26 + Math.sin(i * 2.4 + h * 4) * q * 2.5, py = ey + 3 * q - h * q * 40, s = q * 1.9;
+      g.globalAlpha = Math.min(1, h * 8) * (1 - h) ** 1.3 * .75;
+      for (let y = -r; y <= r; y += s) for (let x = -r; x <= r; x += s) { const m = Math.hypot(x, y) / r; if (m > 1 || rnd(Math.round(x / s) + i * 9, Math.round(y / s)) < m * .75) continue; g.fillStyle = COL[y < -r * .2 ? 1 : 2]; g.fillRect(px + x - s * .42, py + y - s * .42, s * .84, s * .84); }
+    }
+    g.globalAlpha = 1;
+    for (const [x, y, c] of body) { g.fillStyle = COL[c]; g.fillRect(ex + x * q, ey + y * q, q * .86, q * .86); }
+    for (const [x, y, r] of wheels) wheel(ex + (x + .5) * q, ey + (y + .5) * q, (r + .5) * q, off / (r * q), r);
+    cars.forEach((c, i) => {
+      const l = c.offsetLeft + off, w = c.offsetWidth, y = c.offsetTop + c.offsetHeight, prev = i ? cars[i - 1] : alone ? null : eng;
+      if (prev && prev.offsetLeft < c.offsetLeft) { const a = prev.offsetLeft + prev.offsetWidth + off - 4; g.fillStyle = COL[0]; for (let x = a; x < l; x += 7) g.fillRect(x, y - 16, 5, 5); }
+      for (const k of small ? [24, w - 24] : [30, 72, w - 72, w - 30]) wheel(l + k, y + Rw * .25, Rw, off / Rw);
+      c.style.transform = off > .5 ? `translate3d(${off}px,0,0)` : '';
+    });
+  }
+  const setup = () => { if (!yard.clientWidth) return; [W, H] = size(cv, g); paint(performance.now()); };
+  new ResizeObserver(setup).observe(yard);
+  if (!calm) { later(yard, () => { t0 = performance.now(); }, '0px 0px -8% 0px'); run(yard, n => { if (W && (n - t0 < 1400 || n - last > 45)) { last = n; paint(n); } }); }
+}
+
 })();
