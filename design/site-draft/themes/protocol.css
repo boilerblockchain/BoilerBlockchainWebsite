@@ -18,9 +18,9 @@
   --ice: #E2E8F0;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-display: 'Inter', system-ui, -apple-system, sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: 'Inter', system-ui, -apple-system, sans-serif;
 
   /* JS canvas color hooks */
   --cube-a: #5B21B6;
