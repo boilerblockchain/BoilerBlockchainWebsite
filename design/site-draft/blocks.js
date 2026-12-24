@@ -188,4 +188,47 @@ if (yard) {
   if (!calm) { later(yard, () => { t0 = performance.now(); }, '0px 0px -8% 0px'); run(yard, n => { if (W && (n - t0 < 1400 || n - last > 45)) { last = n; paint(n); } }); }
 }
 
+/* ---------- Pictures on the other pages: 46 x 32 grids ---------- */
+const A = '#f00', B = '#0f0', C = '#00f';
+const poly = (g, c, ...p) => { g.fillStyle = c; g.beginPath(); p.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.fill(); };
+const box = (g, c, x, y, w, h) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+const disc = (g, c, x, y, r, s = 0, e = 7) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, s, e); g.fill(); };
+const cube = (g, x, y, s) => { const h = s / 2; poly(g, A, [x, y], [x + s, y + h], [x, y + s], [x - s, y + h]); poly(g, B, [x - s, y + h], [x, y + s], [x, y + s * 2], [x - s, y + s + h]); poly(g, C, [x + s, y + h], [x, y + s], [x, y + s * 2], [x + s, y + s + h]); };
+const ART = {
+  /* a boilermaker's hammer mid-strike */
+  development(g) { g.save(); g.translate(25, 13); g.rotate(.62); box(g, C, -2, 0, 4, 22); box(g, B, -2, 0, 2, 22); box(g, A, -11, -7, 5, 10); box(g, B, -6, -6, 12, 8); box(g, A, 6, -7, 5, 10); g.restore(); [[5, 12], [8, 4], [3, 20], [12, 1], [9, 24], [2, 7]].forEach(([x, y], i) => box(g, i % 2 ? B : A, x, y, 2, 2)); },
+  projects(g) { cube(g, 14, 13, 9); cube(g, 32, 13, 9); cube(g, 23, 0, 9); },
+  defi(g) { [[2, 19, 7, 0], [9, 15, 8, 1], [16, 17, 6, 0], [23, 10, 9, 1], [30, 12, 5, 0], [37, 3, 11, 1]].forEach(([x, y, h, up]) => { box(g, up ? A : C, x + 2, y - 3, 1, h + 6); box(g, up ? A : C, x, y, 5, h); }); box(g, B, 0, 30, 46, 1); },
+  education(g) { poly(g, C, [11, 15], [35, 15], [35, 24], [23, 29], [11, 24]); poly(g, A, [23, 3], [45, 12], [23, 21], [1, 12]); poly(g, B, [23, 7], [36, 12], [23, 17], [10, 12]); box(g, A, 40, 13, 1, 11); box(g, B, 39, 24, 3, 5); },
+  operations(g) { poly(g, B, [14, 11], [34, 2], [34, 26], [14, 18]); box(g, C, 5, 11, 9, 7); box(g, A, 33, 1, 3, 26); poly(g, C, [9, 18], [14, 18], [17, 29], [11, 29]); box(g, A, 40, 13, 5, 2); g.strokeStyle = A; g.lineWidth = 2; g.beginPath(); g.moveTo(39, 7); g.lineTo(43, 3); g.moveTo(39, 21); g.lineTo(43, 25); g.stroke(); },
+  about(g) { [[10, 11, C], [36, 11, C], [23, 8, B]].forEach(([x, y, c], i) => { disc(g, '#000', x, y + 19, 12); disc(g, c, x, y + 18, 10, Math.PI, 0); box(g, c, x - 10, y + 18, 20, 9); disc(g, '#000', x, y, 7); disc(g, A, x, y, 5.6); }); },
+  /* two links of a chain */
+  join(g) { const link = (x, y, c) => { g.save(); g.translate(x, y); g.rotate(-.5); g.strokeStyle = c; g.lineWidth = 4; g.beginPath(); g.roundRect(-11, -6, 22, 12, 6); g.stroke(); g.restore(); }; link(15, 20, B); link(30, 12, A); g.save(); g.beginPath(); g.rect(14, 17, 9, 12); g.clip(); link(15, 20, B); g.restore(); }
+};
+const COLS = 46, ROWS = 32;
+for (const c of document.querySelectorAll('canvas[data-art]')) {
+  const s = document.createElement('canvas'); s.width = COLS; s.height = ROWS; const k = s.getContext('2d', { willReadFrequently: true }); ART[c.dataset.art](k);
+  const d = k.getImageData(0, 0, COLS, ROWS).data, cells = [], g = c.getContext('2d'), mouse = pointer(c.closest('section'), c);
+  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+    const i = (y * COLS + x) * 4, m = Math.max(d[i], d[i + 1], d[i + 2]); if (d[i + 3] < 128 || m < 60) continue;
+    cells.push({ x, y, c: d[i] == m ? 0 : d[i + 1] == m ? 1 : 2, r: rnd(x, y), u: rnd(x, y + 50) - .5, v: rnd(x + 50, y) - .5 });
+  }
+  let W = 0, t0 = null, on = false, last = 0;
+  const draw = n => {
+    const q = W / COLS, H = c.clientHeight, T = clamp((n - t0) / 1300); g.clearRect(0, 0, W, H); mouse.a += (mouse.to - mouse.a) * .16;
+    for (const o of cells) {
+      const e = calm ? 1 : out(clamp(T * 1.6 - o.x / COLS * .4 - o.r * .2)); if (e <= 0) continue;
+      let x = (o.x + .5) * q + o.u * W * .9 * (1 - e), y = (o.y + .5) * q + (o.v * H - H * .3) * (1 - e);
+      const z = q * (.8 + (calm ? 0 : .09 * Math.sin(n / 900 + (o.x + o.y) * .35))) * e;
+      if (mouse.a > .02) { const dx = x - mouse.x, dy = y - mouse.y, m = Math.hypot(dx, dy), R = 90; if (m < R && m) { const f = (1 - m / R) ** 2 * 36 * mouse.a / m; x += dx * f; y += dy * f; } }
+      g.fillStyle = COL[o.c]; g.fillRect(x - z / 2, y - z / 2, z, z);
+    }
+  };
+  new ResizeObserver(() => { const w = c.clientWidth; if (!w) { W = 0; t0 = null; return; } W = w; const r = Math.min(devicePixelRatio || 1, 2); c.width = W * r; c.height = c.clientHeight * r; g.setTransform(r, 0, 0, r, 0, 0); if (t0 === null) t0 = performance.now(); draw(performance.now()); }).observe(c);
+  if (calm) continue;
+  new IntersectionObserver(e => { on = e[0].isIntersecting; }).observe(c);
+  const loop = n => { if (on && W && !document.hidden && (n - t0 < 1400 || mouse.a > .02 || mouse.to || n - last > 45)) { last = n; draw(n); } requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+
 })();
