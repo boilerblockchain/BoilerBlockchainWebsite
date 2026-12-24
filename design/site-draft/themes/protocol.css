@@ -166,11 +166,11 @@ header .btn,
 .dc .btn,
 .more .btn {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  text-transform: none;
   background: var(--accent);
   color: #050507 !important;
   border: 1px solid var(--accent);
@@ -255,10 +255,10 @@ header .b img {
 
 header nav#nav a {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  text-transform: none;
   color: var(--ink-2);
   padding: 10px 2px;
   position: relative;
@@ -384,9 +384,9 @@ header nav#nav a[aria-current] {
 
 .cap {
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  text-transform: none;
   color: var(--ink-3);
   padding: 14px 40px 0;
 }
@@ -412,10 +412,10 @@ header nav#nav a[aria-current] {
   background: var(--surface);
   padding: 32px 28px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  text-transform: none;
   color: var(--ink-2);
   transition: background-color 0.25s var(--ease);
 }
@@ -551,9 +551,9 @@ header nav#nav a[aria-current] {
 
 .v u {
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  text-transform: none;
   color: var(--accent-bright);
   text-decoration: none;
   margin-top: 14px;
@@ -580,10 +580,10 @@ header nav#nav a[aria-current] {
 .all,
 .back {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  text-transform: none;
   color: var(--ink-2);
   text-decoration: none;
   border-bottom: 1px solid var(--ln-strong);
@@ -648,9 +648,9 @@ header nav#nav a[aria-current] {
 
 .slides figcaption {
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  text-transform: none;
   color: var(--ink-3);
   padding-top: 12px;
 }
@@ -685,17 +685,17 @@ header nav#nav a[aria-current] {
 .ctl .tx2 {
   width: auto;
   padding: 0 16px;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  text-transform: none;
 }
 
 .ctl .count {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  text-transform: none;
   color: var(--ink-3);
   margin-left: 8px;
 }
@@ -764,9 +764,9 @@ header nav#nav a[aria-current] {
 
 .pl a {
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  text-transform: none;
   color: var(--accent-bright);
   padding: 6px 10px;
   border: 1px solid var(--ln);
@@ -829,9 +829,9 @@ main .mg div {
 
 main .mg small {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  text-transform: none;
   color: var(--accent-bright);
   margin-bottom: 8px;
 }
@@ -933,18 +933,18 @@ a.pcard:hover,
 
 .pcard .bd .tg {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  text-transform: none;
   color: var(--accent-bright);
   margin-top: 14px;
 }
 
 .pcard .cl {
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  text-transform: none;
   color: var(--ice);
 }
 
@@ -955,9 +955,9 @@ a.pcard:hover,
 
 .more h3 {
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  text-transform: none;
   color: var(--accent-bright);
   margin: 22px 0 8px;
 }
@@ -997,10 +997,10 @@ a.pcard:hover,
 
 .cform label {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 500;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  text-transform: none;
   color: var(--ink-3);
 }
 
@@ -1033,10 +1033,10 @@ a.pcard:hover,
 
 .cform button#cf-s {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  text-transform: none;
   background: var(--accent);
   color: #050507 !important;
   border: 1px solid var(--accent);
@@ -1147,9 +1147,9 @@ a.card:hover h3 {
 .pw2 .tg,
 #evd .tg {
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  text-transform: none;
   color: var(--accent-bright);
   margin: 12px 0 10px;
 }
@@ -1168,9 +1168,9 @@ a.card:hover h3 {
 
 .pi2 h3 {
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  text-transform: none;
   color: var(--accent-bright);
   margin-bottom: 14px;
 }
@@ -1223,9 +1223,9 @@ a.card:hover h3 {
 
 .pp > span {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  text-transform: none;
   color: var(--accent-bright);
   margin-top: 6px;
 }
@@ -1324,9 +1324,9 @@ a.card:hover h3 {
 :is(#v-about, #evd) .tw .dt,
 :is(#v-about, #evd) .rail .tw .dt {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  text-transform: none;
   color: var(--ink-3) !important;
   border-bottom: 1px solid var(--ln) !important;
   padding: 6px 0 12px;
@@ -1336,10 +1336,10 @@ a.card:hover h3 {
 :is(#v-about, #evd) .tw .rd,
 :is(#v-about, #evd) .rail .tw .rd {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  text-transform: none;
   border: 1px solid var(--ln-strong) !important;
   border-radius: 0 !important;
   color: var(--ink) !important;
@@ -1400,10 +1400,10 @@ a.card:hover h3 {
 
 .ip .vp {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  text-transform: none;
   background: var(--bg);
   color: var(--ink);
   border: 1px solid var(--ln-strong);
@@ -1423,9 +1423,9 @@ a.card:hover h3 {
 
 .ip .vm {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  text-transform: none;
   color: var(--accent-bright) !important;
   border-bottom: 1px solid var(--ln) !important;
   padding: 10px 14px;
@@ -1451,9 +1451,9 @@ a.card:hover h3 {
 
 .ip .mo {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  text-transform: none;
   color: var(--ink-3) !important;
   min-height: 36px;
 }
@@ -1507,10 +1507,10 @@ a.card:hover h3 {
 
 .jn h2 {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  text-transform: none;
   color: var(--accent-bright);
   margin: 56px 0 20px;
 }
@@ -1603,10 +1603,10 @@ a.card:hover h3 {
 
 .ft h4 {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  text-transform: none;
   color: var(--accent-bright);
   margin: 0 0 14px;
 }
@@ -1620,9 +1620,9 @@ a.card:hover h3 {
 
 .ft .cp {
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  text-transform: none;
   color: var(--ink-3);
   border-top: 1px solid var(--ln);
 }
@@ -1678,10 +1678,10 @@ a.card:hover h3 {
   top: 16px;
   z-index: 5;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  text-transform: none;
   background: var(--bg);
   color: var(--ink);
   border: 1px solid var(--ln-strong);
@@ -1792,8 +1792,8 @@ a.card:hover h3 {
     font-family: var(--font-mono);
     font-size: 14px;
     font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    text-transform: none;
     padding: 14px 4px;
     min-height: 48px;
     display: flex;
