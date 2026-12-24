@@ -231,4 +231,13 @@ for (const c of document.querySelectorAll('canvas[data-art]')) {
   requestAnimationFrame(loop);
 }
 
+/* ---------- Research articles: one row, moved with the arrows ---------- */
+const row = document.querySelector('.mg');
+if (row) {
+  const [prev, next] = document.querySelectorAll('.mgc button');
+  const mark = () => { prev.disabled = row.scrollLeft < 3; next.disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 3; };
+  const go = d => { const step = row.children[1].offsetLeft - row.children[0].offsetLeft; row.scrollTo({ left: (Math.round(row.scrollLeft / step) + d) * step, behavior: calm ? 'auto' : 'smooth' }); };
+  prev.onclick = () => go(-1); next.onclick = () => go(1);
+  row.addEventListener('scroll', mark, { passive: true }); new ResizeObserver(mark).observe(row);
+}
 })();

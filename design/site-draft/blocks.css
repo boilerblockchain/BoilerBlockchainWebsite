@@ -107,3 +107,16 @@ header a.btn{font-size:15px!important;padding:10px 18px 13px!important;min-heigh
 main .slides{gap:16px}
 main .slides figure{width:clamp(240px,25vw,380px)}
 main .slides img{display:block;height:auto;aspect-ratio:3/2;object-fit:cover;border:0!important;border-radius:0!important;clip-path:var(--cut)}
+
+
+/* ---------- defi ---------- */
+.parts.gx{grid-template-columns:repeat(4,1fr);gap:28px}
+.parts.gx canvas{width:150px!important;height:auto!important;aspect-ratio:16/9;margin-bottom:18px}
+.parts.gx>div{font-size:17px;color:#c3bcd6}.parts.gx h3{font-size:24px;color:#fff}
+.pch>*{flex-wrap:wrap}.pch>*>span:first-child{font-weight:500!important;font-size:22px!important}
+.pl{flex-wrap:wrap}.pl a{padding:9px 16px!important;font-size:15px!important;text-decoration:none!important;background:#2c1d55!important;border:0!important;color:#fff!important}.pl a:hover{filter:brightness(1.35)}
+main .mg{display:flex!important;background:none!important;border:0!important;gap:16px!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}main .mg::-webkit-scrollbar{display:none}
+main .mg a{flex:0 0 max(250px,calc((100% - 48px)/4));scroll-snap-align:start}main .mg img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.mgc{padding:18px 0 0!important}.ctl button:disabled{opacity:.35;filter:none}
+main .mg img{border:0!important;border-radius:0}main .mg div{padding:16px 10px 12px!important}
+main .mg small{font-size:14px!important;color:#c4b5fd!important}main .mg h3{font-size:19px}main .mg p{font-size:15px;-webkit-line-clamp:3}
