@@ -17,6 +17,7 @@ import "@fontsource/tomorrow/latin-700.css";
 
 import App from "./App";
 import ScrollToTop from "./components/ScrollToTop";
+import Moved from "./components/Moved";
 
 import Home from "./components/sections/Home";
 import AboutPage from "./components/sections/AboutPage";
@@ -45,21 +46,21 @@ root.render(
       {/* App is the shared shell: Navigation + <Outlet /> + Footer.
           Every route nests under it, so no page can ship without a navbar. */}
       <Route element={<App />}>
-        <Route index element={<Home />} />
-        <Route path="about" element={<AboutPage />} />
+        <Route index element={<Moved><Home /></Moved>} />
+        <Route path="about" element={<Moved to="about"><AboutPage /></Moved>} />
 
-        <Route path="teams" element={<TeamsLanding />} />
-        <Route path="teams/developer" element={<DeveloperTeam />} />
-        <Route path="teams/research" element={<ResearchTeam />} />
-        <Route path="teams/operations" element={<OperationsTeam />} />
+        <Route path="teams" element={<Moved to="home"><TeamsLanding /></Moved>} />
+        <Route path="teams/developer" element={<Moved to="development"><DeveloperTeam /></Moved>} />
+        <Route path="teams/research" element={<Moved to="defi"><ResearchTeam /></Moved>} />
+        <Route path="teams/operations" element={<Moved to="operations"><OperationsTeam /></Moved>} />
 
         <Route path="courses" element={<CoursesPage />} />
         <Route path="courses/technical" element={<CoursesPage />} />
 
-        <Route path="people/team" element={<PeopleTeam />} />
+        <Route path="people/team" element={<Moved to="about"><PeopleTeam /></Moved>} />
 
-        <Route path="partners" element={<PartnersPage />} />
-        <Route path="contact" element={<ContactPage />} />
+        <Route path="partners" element={<Moved to="home"><PartnersPage /></Moved>} />
+        <Route path="contact" element={<Moved to="join"><ContactPage /></Moved>} />
         <Route path="hackathons" element={<Hackathons />} />
         <Route path="challenges" element={<Challenges />} />
         <Route path="claim" element={<Claim />} />
