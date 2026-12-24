@@ -90,4 +90,45 @@ if (stage) {
   if (!calm) run(stage, n => { if (W && (n - t0 < 1400 || mouse.a > .02 || mouse.to || n - last > 45)) { last = n; paint(); } });
 }
 
+/* ---------- Home page: the four numbers, set in the headline font and sampled into blocks ---------- */
+const facts = document.querySelector('.facts');
+if (facts) {
+  const all = [...facts.querySelectorAll('dd')].map(dd => {
+    const text = dd.textContent.trim(), cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true');
+    dd.innerHTML = '<span class="sr"></span>'; dd.firstChild.textContent = text; dd.append(cv);
+    return { text, cv, g: cv.getContext('2d'), mouse: pointer(dd, cv) };
+  });
+  let t0 = null, last = 0;
+  const FS = 30, font = k => { k.font = '600 ' + FS + 'px Inter, Helvetica, Arial, sans-serif'; if ('letterSpacing' in k) k.letterSpacing = '-.6px'; };
+  function setup() {
+    if (!facts.clientWidth) return;
+    for (const o of all) {
+      const c = document.createElement('canvas'), k = c.getContext('2d', { willReadFrequently: true }); font(k);
+      o.cols = Math.ceil(k.measureText(o.text).width) + 1; c.width = o.cols; c.height = 30; font(k); k.fillStyle = '#fff'; k.fillText(o.text, 0, 25);
+      const px = k.getImageData(0, 0, o.cols, 30).data; o.cells = [];
+      for (let y = 0; y < 30; y++) for (let x = 0; x < o.cols; x++) if (px[(y * o.cols + x) * 4 + 3] > 120) { const d = (y - 3) / 23 + (rnd(x, y) - .5) * .4; o.cells.push({ x, y, c: d < .5 ? 0 : d < .95 ? 1 : 2 }); }
+    }
+    const two = innerWidth < 821, w = facts.clientWidth - parseFloat(getComputedStyle(facts).paddingLeft) * 2;
+    const cols = two ? Math.max(all[0].cols, all[1].cols) + Math.max(all[2].cols, all[3].cols) : all.reduce((s, o) => s + o.cols, 0);
+    const q = Math.min(4.2, (w - (two ? 24 : 150)) / cols);
+    for (const o of all) { o.q = q; o.cv.style.width = o.cols * q + 'px'; o.cv.style.height = 30 * q + 'px'; size(o.cv, o.g); }
+    paint(performance.now());
+  }
+  function paint(n) {
+    all.forEach((o, i) => {
+      const { g, q, mouse } = o, T = calm ? 1 : t0 === null ? 0 : clamp((n - t0 - i * 90) / 800); g.clearRect(0, 0, o.cols * q, 30 * q); mouse.a += (mouse.to - mouse.a) * .16;
+      for (const b of o.cells) {
+        const e = calm ? 1 : out(clamp(T * 1.6 - b.x / o.cols * .45 - rnd(b.x, b.y) * .15)); if (e <= 0) continue;
+        let x = (b.x + .5) * q, y = (b.y + .5) * q - (1 - e) * 26 * q * rnd(b.y, b.x); const z = q * (.84 + (calm ? 0 : .06 * Math.sin(n / 900 + (b.x + b.y) * .3)));
+        if (mouse.a > .02) { const dx = x - mouse.x, dy = y - mouse.y, m = Math.hypot(dx, dy); if (m < 60 && m) { const f = (1 - m / 60) ** 2 * 22 * mouse.a / m; x += dx * f; y += dy * f; } }
+        g.globalAlpha = e; g.fillStyle = COL[b.c]; g.fillRect(x - z / 2, y - z / 2, z, z);
+      }
+      g.globalAlpha = 1;
+    });
+  }
+  new ResizeObserver(setup).observe(facts);
+  document.fonts.load('600 30px Inter').then(setup, () => {});
+  if (!calm) { later(facts, () => { t0 = performance.now() + 250; }, '0px'); run(facts, n => { if (all[0].q && (n - t0 < 1500 || all.some(o => o.mouse.a > .02 || o.mouse.to) || n - last > 60)) { last = n; paint(n); } }); }
+}
+
 })();
