@@ -22,7 +22,7 @@
 
 ## Where things are
 
-- Draft: `design/site-draft/index.html` and `soft.css` (static, one file with hash routes). Open `index.html` in a browser.
+- Draft: `design/site-draft/index.html`, with styles in `themes/unfold.css` and behavior in `themes/unfold.js` (static, hash routes). Open `index.html` in a browser.
 - Branch: `website-redesign`. Nothing here is part of the live site.
 - Commentable copy: https://claude.ai/artifact/JRbPkmGpuUVx18ugNu73HL
 - Preview deploy: https://boiler-blockchain-redesign.vercel.app

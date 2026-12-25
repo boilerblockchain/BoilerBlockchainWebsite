@@ -2,7 +2,7 @@
 
 Design drafts for the new Boiler Blockchain site. Nothing here is part of the live site yet.
 
-- `site-draft/index.html`: the current draft. Open it in a browser. Home, Development, DeFi, Education, Operations, About and Join, all in one file (styles also in `soft.css`).
+- `site-draft/index.html`: the current draft. Open it in a browser. Home, Development, DeFi, Education, Operations, About and Join, all in one file (styles in `themes/unfold.css`, behavior in `themes/unfold.js`).
 - `explorations/`: earlier ideas, kept for reference.
 
 ## Decisions so far
