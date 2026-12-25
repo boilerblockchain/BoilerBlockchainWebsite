@@ -3,11 +3,14 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import fs from 'fs';
 
-// The home page is the redesign in design/site-draft (plain HTML, no React).
-// After the build, the React app moves to app.html and the redesign becomes
-// index.html. vercel.json sends every other address (/pickleball, /claim,
-// /ticket, ...) to app.html. To go back to the old home page, revert the commit
-// that added this.
+// The home page is a plain HTML page from design/site-draft (no React).
+// After the build, the React app moves to app.html and HOME becomes index.html.
+// vercel.json sends every other address (/pickleball, /claim, /ticket, ...) to
+// app.html.
+// HOME is the shirt design, made by `node design/shirt-build/build.mjs`.
+// To go back to the design before it, set HOME to 'index.html'.
+const HOME = 'site-mockup-5.html';
+const SITE = 'https://www.boilerblockchain.org/';
 function redesignHome() {
   const src = path.resolve(__dirname, 'design/site-draft');
   const out = path.resolve(__dirname, 'build');
@@ -25,13 +28,20 @@ function redesignHome() {
         fs.cpSync(path.join(src, name), path.join(out, name), { recursive: true });
       }
       const page = path.join(out, 'index.html');
-      const html = fs.readFileSync(page, 'utf8');
+      const html = fs.readFileSync(path.join(src, HOME), 'utf8');
       const head =
-        '<title>Boiler Blockchain</title><link rel="icon" href="/favicon.ico"><meta name="description" content="Boiler Blockchain - Purdue\'s premier blockchain and cryptocurrency organization. Join us to learn, build, and innovate in the Web3 space.">';
+        '<title>Boiler Blockchain</title><link rel="icon" href="/favicon.ico"><meta name="description" content="Boiler Blockchain - Purdue\'s premier blockchain and cryptocurrency organization. Join us to learn, build, and innovate in the Web3 space.">' +
+        // What shows when the link is shared.
+        '<meta property="og:type" content="website"><meta property="og:site_name" content="Boiler Blockchain"><meta property="og:title" content="Boiler Blockchain">' +
+        '<meta property="og:description" content="Purdue’s premier blockchain organization. Building the next generation of engineers, researchers, and founders.">' +
+        `<meta property="og:url" content="${SITE}"><meta property="og:image" content="${SITE}share-train.png">` +
+        '<meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' +
+        '<meta property="og:image:alt" content="Boiler Blockchain, with a purple train pulling blocks into the sunset">' +
+        `<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${SITE}share-train.png">`;
       const live = html
         .replace(/<title>[^<]*<\/title>/, () => head)
         .replace(/<meta name="claude:search"[^>]*>/, '');
-      if (!live.includes(head)) throw new Error('design/site-draft/index.html has no <title>');
+      if (!live.includes(head)) throw new Error(`design/site-draft/${HOME} has no <title>`);
       fs.writeFileSync(page, live);
     },
   };
