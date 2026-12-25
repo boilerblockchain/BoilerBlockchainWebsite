@@ -1,0 +1,37 @@
+/* preview: the monitors with server racks, or the four sections as servers in one rack */
+document.fonts.ready.then(()=>{const sec=document.querySelector('.pile'),V=[...sec.querySelectorAll('.v')],bg=document.createElement('canvas');bg.className='svb';bg.setAttribute('aria-hidden','true');sec.append(bg);sec.querySelectorAll('img').forEach(i=>i.loading='eager');
+V.forEach(v=>{const c=document.createElement('canvas');c.className='svu';c.setAttribute('aria-hidden','true');v.append(c)});let mode=(location.search.match(/m=(\w+)/)||[])[1]||'cables';const [PU,P2]=hex('#3d2380','#261450'),DM=hex('#5c584f')[0];
+const fill=(P,x0,y0,x1,y1,k)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)P.set(x,y,k)},line=(P,x0,y0,x1,y1,k)=>{fill(P,x0,y0,x1,y0,k);fill(P,x0,y1,x1,y1,k);fill(P,x0,y0,x0,y1,k);fill(P,x1,y0,x1,y1,k)};
+/* what is on the front of a server: drive bays, vents, slats or ports */
+const face=(P,x0,y0,x1,y1,t,n)=>{const w=x1-x0,h=y1-y0;if(w<8||h<4)return;
+if(t==0)for(let x=x0,i=0;x+5<=x1;x+=7,i++){line(P,x,y0,x+5,y1,CR);fill(P,x+2,y1-3,x+3,y1-2,hash(i,n)>.78?P2:hash(i,n)>.3?PU:DM);if(h>12)fill(P,x+2,y0+2,x+3,y1-6,DM)}
+if(t==1)for(let y=y0;y<=y1;y+=3)for(let x=x0+((y-y0)/3&1?2:0);x<=x1;x+=4)fill(P,x,y,x+1,y,CR);
+if(t==2){for(let y=y0;y<=y1;y+=3)fill(P,x0,y,x1-12,y,CR);for(let i=0;i<3;i++)fill(P,x1-7+i*3,y0+1,x1-6+i*3,y0+2,[P2,PU,PU][(i+n)%3])}
+if(t==3)for(let y=y0,j=0;y+4<=y1;y+=7,j++)for(let x=x0,i=0;x+5<=x1;x+=8,i++){line(P,x,y,x+5,y+4,CR);if(hash(i+j*9,n+5)>.45)fill(P,x+2,y+2,x+3,y+3,hash(i+j*9,n+5)>.85?P2:PU)}};
+const rack=(P,x0,y0,w,h,seed)=>{const x1=x0+w-1,y1=y0+h-1;fill(P,x0,y0,x1,y1,CR);fill(P,x0+3,y0+3,x1-3,y1-3,KO);fill(P,x0+4,y1+1,x0+10,y1+3,CR);fill(P,x1-10,y1+1,x1-4,y1+3,CR);
+let y=y0+5,i=0;const T=[2,0,1,3,0,2,3,1];while(y<y1-10){const H=[13,24,16,20,13,28][Math.floor(hash(i,seed)*6)],e=Math.min(y+H,y1-5);if(y1-5-e<12){line(P,x0+5,y,x1-5,y1-5,CR);face(P,x0+9,y+4,x1-9,y1-9,T[(i+seed)%8],i+seed);break}line(P,x0+5,y,x1-5,e,CR);face(P,x0+9,y+4,x1-9,e-4,T[(i+seed)%8],i+seed);y=e+2;i++}};
+/* cables: they hang still, and swing when a mouse or finger brushes them */
+const cc=document.createElement('canvas');cc.className='svb';cc.setAttribute('aria-hidden','true');bg.after(cc);const N=22;let cab=[],cw=0,ch=0,cs=3,run=false;
+const at=(o,t)=>{const u=1-t,dx=o.x1-o.x0,f=t*(N-1),i=Math.min(N-2,Math.floor(f)),q=f-i,A=o.d[Math.max(0,i-1)],B=o.d[i],Q=o.d[i+1],E=o.d[Math.min(N-1,i+2)],d=B+.5*q*(Q-A+q*(2*A-5*B+4*Q-E+q*(3*(B-Q)+E-A)));return[u*u*u*o.x0+3*u*u*t*(o.x0+dx*.3)+3*u*t*t*(o.x0+dx*.6)+t*t*t*o.x1,u*u*u*o.y0+3*u*u*t*(o.y0+o.sag*.15)+3*u*t*t*(o.y1+o.sag)+t*t*t*o.y1+d]};
+const cable=(P,o)=>{const n=Math.ceil(Math.abs(o.x1-o.x0)*1.6+80),L=[];for(let i=0;i<=n;i++)L.push(at(o,i/n));for(const[R,c,q]of[[3,KO,0],[2,P2,0],[1,o.lt?PU:P2,-.6]])for(const[a,b]of L)for(let y=-R;y<=R;y++)for(let x=-R;x<=R;x++)if(x*x+y*y<=R*R)P.set(Math.round(a+x),Math.round(b+y+q),c);
+const d=o.x1<o.x0?-1:1;for(let x=-1;x<9;x++)for(let y=-4;y<=4;y++){const e=x==-1||x==8||Math.abs(y)==4;P.set(o.x0+d*x,o.y0+y,e?KO:x>5?P2:PU)}};
+const drawC=()=>{const P=art(cc,cw,ch);for(const l of[0,1])cab.forEach(o=>{if(o.lt==l)cable(P,o)});P.put()};
+const step=()=>{let e=0;for(let k=0;k<2;k++)for(const o of cab){for(let i=1;i<N-1;i++)o.a[i]=.24*(o.d[i-1]-2*o.d[i]+o.d[i+1])+.3*(o.v[i-1]-2*o.v[i]+o.v[i+1])-.006*o.d[i];for(let i=1;i<N-1;i++)o.v[i]=(o.v[i]+o.a[i])*.982;for(let i=1;i<N-1;i++){o.d[i]=Math.max(-24,Math.min(24,o.d[i]+o.v[i]));e=Math.max(e,Math.abs(o.d[i]),Math.abs(o.v[i])*4)}}if(e<.35){cab.forEach(o=>{o.d.fill(0);o.v.fill(0)});run=false}drawC();if(run)requestAnimationFrame(step)};
+let lp=null;const brush=(e,tap)=>{if(calm||!cab.length)return;const q=cc.getBoundingClientRect(),x=(e.clientX-q.left)/cs,y=(e.clientY-q.top)/cs,p=lp||[x,y];lp=[x,y];const dx=x-p[0],dy=y-p[1],m=Math.max(-5,Math.min(5,dy*.5+Math.sign(dy||1)*Math.abs(dx)*.12+(tap?4:0)));if(!m)return;let hit=false;
+for(const o of cab){const t=(x-o.x0)/(o.x1-o.x0);if(t<0||t>1)continue;/* did the pointer reach or cross this cable? */let near=1e9;for(let i=0;i<=40;i++){const[a,b]=at(o,i/40);if(Math.abs(a-x)<8)near=Math.min(near,b>=Math.min(p[1],y)&&b<=Math.max(p[1],y)?0:Math.min(Math.abs(b-y),Math.abs(b-p[1])))}if(near>7)continue;hit=true;const wd=Math.max(14,Math.abs(o.x1-o.x0)*.24);for(let i=1;i<N-1;i++){const g=(at(o,i/(N-1))[0]-x)/wd;o.v[i]+=m*.55*Math.exp(-g*g)*Math.sin(Math.PI*i/(N-1))}}
+if(hit&&!run){run=true;requestAnimationFrame(step)}};
+sec.addEventListener('pointermove',e=>brush(e));sec.addEventListener('pointerdown',e=>{if(e.pointerType!='mouse')lp=null;brush(e,true)});sec.addEventListener('pointerleave',()=>lp=null);
+const lay=()=>{const W=sec.clientWidth,H=sec.clientHeight;if(!W)return;const m=innerWidth<=820,s=m?2:3,w=Math.ceil(W/s),h=Math.floor(H/s),z=sec.getBoundingClientRect();bg.style.cssText=`width:${w*s}px!important;height:${h*s}px!important`;const P=art(bg,w,h);
+if(mode=='none'){if(!m){const q=V.map(v=>v.getBoundingClientRect()),L=(Math.min(...q.map(r=>r.left))-z.left)/s-7,R=(Math.max(...q.map(r=>r.right))-z.left)/s+7,b=Math.round((Math.max(...q.map(r=>r.bottom))-z.top)/s),top=Math.round((q[0].top-z.top)/s),rw=Math.max(26,Math.min(66,Math.floor(L-6)));
+let k=0;for(let x=L-rw;x>-rw*.6&&k<3;x-=rw+6,k++){const t=top+[34,4,58][k];rack(P,Math.round(x),t,rw,b-t,3+k)}k=0;for(let x=R;x<w-rw*.4&&k<3;x+=rw+6,k++){const t=top+[62,22,48][k];rack(P,Math.round(x),t,rw,b-t,8+k*2)}}}
+else{const q=V.map(v=>v.getBoundingClientRect()),e=m?5:9,x0=Math.round((q[0].left-z.left)/s)-e,x1=Math.round((Math.max(...q.map(r=>r.right))-z.left)/s)+e,y0=Math.round((q[0].top-z.top)/s)-e,y1=Math.round((q[3].bottom-z.top)/s)+e;
+for(let d=m?5:9;d>0;d--){for(let x=x0+1;x<=x1;x++)P.set(x+d,y0-d,d==(m?5:9)?KO:P.pick(WT,d/12,x+d,y0-d));for(let y=y0+1;y<=y1;y++)P.set(x1+d,y-d,P.pick(PR,(y-y0)/(y1-y0),x1+d,y-d))}
+fill(P,x0,y0,x1,y1,CR);fill(P,x0+3,y0+3,x1-3,y1-3,KO);for(const f of[x0+6,x1-22])fill(P,f,y1+1,f+16,y1+(m?3:5),CR);
+cab=[];cw=w;ch=h;cs=s;cc.style.cssText=bg.style.cssText;if(!m&&x0>30){const drop=Math.round(Math.min(26,x0*.3)),sag=Math.round(Math.min(20,x0*.22)),Y=V.flatMap(v=>{const r=v.getBoundingClientRect(),c=Math.round((r.top+r.height/2-z.top)/s);return[c-6,c+6]});
+/* two per server, light over dark. Only two pairs trade places on the way out */
+[0,2,1,3,4,6,5,7].forEach((to,n)=>{const mk=(a,b)=>cab.push({x0:a,x1:b,y0:Y[n],y1:Y[to]+drop,sag,lt:n%2?0:1,d:new Float32Array(N),v:new Float32Array(N),a:new Float32Array(N)});mk(x0+1,-6);mk(x1+5,w+6)})}drawC();
+V.forEach((v,n)=>{const uw=Math.round(v.clientWidth/s),uh=Math.round(v.clientHeight/s),c=v.querySelector('.svu');c.style.cssText=`width:${uw*s}px!important;height:${uh*s}px!important`;const U=art(c,uw,uh),E=m?6:12;line(U,0,0,uw-1,uh-1,CR);fill(U,0,0,E,uh-1,CR);fill(U,uw-1-E,0,uw-1,uh-1,CR);
+for(const cx of[E/2,uw-1-E/2])for(const cy of[6,uh-7])fill(U,Math.round(cx)-1,cy-1,Math.round(cx)+1,cy+1,KO);if(!m)for(const cx of[E/2,uw-1-E/2])fill(U,cx-1,Math.round(uh*.32),cx+1,Math.round(uh*.68),KO);
+if(m)face(U,E+5,uh-14,uw-E-6,uh-6,[0,2,3,1][n],n+2);else{const i=v.querySelector('img').getBoundingClientRect(),a=v.getBoundingClientRect(),X=Math.round((i.left-a.left)/s);fill(U,X-1,0,X-1,uh-1,CR);face(U,X-54,9,X-10,uh-10,[0,1,3,2][n],n+2)}U.put()})}
+P.put()};
+sec.dataset.m='rack';sec.dataset.x=mode;lay();addEventListener('resize',lay);addEventListener('hashchange',()=>requestAnimationFrame(lay));V.forEach(v=>new ResizeObserver(lay).observe(v))});

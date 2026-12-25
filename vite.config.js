@@ -11,7 +11,7 @@ import fs from 'fs';
 function redesignHome() {
   const src = path.resolve(__dirname, 'design/site-draft');
   const out = path.resolve(__dirname, 'build');
-  const skip = new Set(['vercel.json', 'font-preview.html', 'hero-preview.html']);
+  const skip = new Set(['vercel.json', 'font-preview.html', 'hero-preview.html', 'site-mockup-4.html', 'site-mockup-4-home.png', 'site-mockup-5.html']);
   return {
     name: 'redesign-home',
     apply: 'build',
