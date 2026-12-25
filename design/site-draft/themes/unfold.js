@@ -146,6 +146,75 @@ const lum=(img,W,H,posX=.5,posY=.5)=>{const c=document.createElement('canvas');c
 const crowd=(img,canvas)=>{const go=()=>{try{new Field(canvas,(W,H)=>{const A=lum(img,W,H,.5,.78);return(t,lx,ly,L)=>{const R=1/(min(W,H)*.42)**2;for(let y=0,k=0;y<H;y++)for(let x=0;x<W;x++,k++){const dx=x-lx,dy=y-ly,f=1.35-(dx*dx+dy*dy)*R*1.35;L[k]=f>BAYER[(y&3)*4+(x&3)]?VOID:A[k]*.86}}}).fill(W=>W<700?3:4);seen.observe(canvas)}
  catch{canvas.remove()/* opened from disk, photos cannot be read: show the plain photo */}};img.complete&&img.naturalWidth?go():img.addEventListener('load',go,{once:true})};
 
+/* ---------- the quarter turn: one cube, a vertical on each side ---------- */
+/* Drawn square-on, with the depth running off at 2:1, so the photo facing you is never distorted.
+   Half way through a turn the view tips up into the same isometric as the cubes above it. */
+const smooth3=v=>(v=clamp(v),v*v*(3-2*v)),QU=16,QV=12;/* loose blocks per side */
+const turnScene=st=>(W,H,F)=>{
+ const c=F.cell,small=W*c<600,A0=small?.07:.25,B0=A0/2,gap=round((small?15:40)/c),pad=round((small?8:26)/c);
+ const x0=small?gap:round(36/c),fitW=W-gap-x0,fitH=H-pad*2,w=floor(min(fitW/(1+A0),fitH/(.75+B0))/2)*2,h=round(w*.75),r=w/2,cx=x0+fitW/2,cy=H/2;
+ st.els.forEach((el,k)=>{if(el){el.style.width=w*c+'px';el.style.height=h*c+'px'}});
+ const tex=st.imgs.map(()=>null),texture=k=>{const i=st.imgs[k];if(!tex[k]&&i.complete&&i.naturalWidth)try{tex[k]=lum(i,w,h)}catch{tex[k]=new Float32Array(w*h).fill(.4)}return tex[k]};
+ const spin=[null,null,null,null],cs=[0,0,0,0],sn=[0,0,0,0];
+ return(t,lx,ly,L,P)=>{
+  L.fill(VOID);P.fill(0);
+  const pos=st.pos,near=round(pos),d=abs(pos-near),k=sin(Math.PI*d)**2,a=A0*(1-k),b=B0+(.5-B0)*k,burst=smooth3((d-.05)/.3);
+  let x1=1e9,x2=-1e9,y1=1e9,y2=-1e9;const CX=[],CY=[];
+  for(let n=0;n<4;n++){const f=(n-pos)*Math.PI/2;cs[n]=cos(f);sn[n]=sin(f);
+   /* the left end of side n */
+   const X=r*(sn[n]-cs[n]),Z=-r*(cs[n]+sn[n]);CX[n]=X+a*Z;CY[n]=-b*Z;x1=min(x1,CX[n]);x2=max(x2,CX[n]);y1=min(y1,CY[n]);y2=max(y2,CY[n])}
+  const s=min(1,fitW/(x2-x1),fitH/(y2-y1+h))*st.grow;
+  let ox=cx-s*(x1+x2)/2,oy=cy-s*(y1+y2+h)/2;
+  if(d<1e-4&&s==1){ox+=round(ox+x1)-(ox+x1);oy+=round(oy+y2)-(oy+y2)}
+  const R=1/(w*w*.5),glow=(i,j)=>{const x=i-lx,y=j-ly,g=1-(x*x+y*y)*R;return g>0?g*g:0};
+  /* the lid */
+  for(let j=max(0,floor(oy+s*y1));j<min(H,oy+s*y2);j++)for(let i=max(0,floor(ox+s*x1));i<min(W,ox+s*x2);i++){
+   const Z=-(j+.5-oy)/s/b,X=(i+.5-ox)/s-a*Z,p=X*cs[0]+Z*sn[0],q=X*sn[0]-Z*cs[0];
+   if(abs(p)<r&&abs(q)<r)L[j*W+i]=.3+.12*(1-q/w)+glow(i,j)*.5+.04*sin((i+j*2)*.09-t*.9)}
+  for(let n=0;n<4;n++){const m=(n+1)&3,ax=ox+s*CX[n],ay=oy+s*CY[n],dx=s*(CX[m]-CX[n]),dy=s*(CY[m]-CY[n]),N=ceil(max(abs(dx),abs(dy)));
+   for(let q=0;q<=N;q++){const i=floor(ax+dx*q/N+.001),j=floor(ay+dy*q/N+.001);if(i>=0&&i<W&&j>=0&&j<H)L[j*W+i]=1}}
+  /* the sides you can see */
+  const hh=s*h,front=((near%4)+4)&3;
+  for(let n=0;n<4;n++){const el=st.els[n],du=cs[n]+a*sn[n];
+   if(du<.02){if(el&&spin[n]!=0){spin[n]=0;el.geom=null;el.style.visibility=el.firstChild.style.visibility='hidden'}continue}
+   const X0=ox+s*CX[n],Y0=oy+s*CY[n],xw=s*w*du,yw=-s*b*w*sn[n],T=texture(n),cut=n==front&&T?clamp(1.1-d/.13):0,hot=st.hot==n?1:0,face=.5+.5*max(0,cs[n]),line=hot?2:1;
+   if(el){const key=[xw,yw,s,X0,Y0,cut>0].join();if(key!=spin[n]){spin[n]=key;el.style.visibility='visible';el.style.transform=`matrix(${xw/w},${yw/w},0,${s},${X0*c},${Y0*c})`;el.firstChild.style.visibility=cut>0?'visible':'hidden';el.style.zIndex=n==front?1:0;
+     el.geom={o:[X0*c,Y0*c],u:[xw*c,yw*c],v:[0,hh*c],w:w*c,h:h*c}}}
+   for(let i=max(0,ceil(X0-.5));i<min(W,X0+xw-.5);i++){const u=(i+.5-X0)/xw,top=Y0+yw*u,side=i+.5-X0<line||X0+xw-i-.5<=line,tu=min(w-1,u*w|0);
+    for(let j=max(0,ceil(top-.5));j<min(H,top+hh-.5);j++){const y=j+.5-top,o=j*W+i;
+     if(side||y<line||hh-y<=line){L[o]=hot?.67:1;P[o]=hot;continue}
+     if(cut>BAYER[(j&3)*4+(i&3)]){L[o]=VOID;continue}
+     const v=y/hh;if(burst>0&&rnd(n*41+floor(u*QU),floor(v*QV))<.24){L[o]=.06;continue}
+     L[o]=((T?T[min(h-1,v*h|0)*w+tu]:.3)*.86+.07)*face+glow(i,j)*.2}}}
+  /* blocks that work loose while it turns, and are back in place when it stops */
+  if(burst>0)for(let n=0;n<4;n++){const du=cs[n]+a*sn[n];if(du<.12)continue;const T=tex[n],xw=s*w*du/QU,yw=-s*b*w*sn[n]/QU,vh=hh/QV,ux=s*(sn[n]-a*cs[n]),uy=s*b*cs[n];
+   for(let q=0;q<QV;q++)for(let p=0;p<QU;p++){if(rnd(n*41+p,q)>=.24)continue;
+    const e=burst*w*(.03+.2*rnd(p+7,q*3+n)),X=ox+s*CX[n]+xw*p+ux*e,Y=oy+s*CY[n]+yw*p+vh*q+uy*e+(rnd(q,p+n)-.5)*e*s*.5;
+    for(let i=max(0,ceil(X-.5));i<min(W,X+xw-.5);i++){const f=(i+.5-X)/xw,top=Y+yw*f,tu=min(w-1,(p+f)/QU*w|0);
+     for(let j=max(0,ceil(top-.5));j<min(H,top+vh-.5);j++){const g=(j+.5-top)/vh;L[j*W+i]=(T?T[min(h-1,(q+g)/QV*h|0)*w+tu]:.3)*.7+.3}}}}
+ }};
+{const sec=$('.turns'),stage=$('.stage',sec),says=$$('.say',sec),fcs=$$('.fc',sec),imgs=fcs.map(a=>a.firstChild),all=[];
+ const make=(box,els,pos)=>{const st={els,imgs,pos,grow:1,hot:-1},f=new Field($('canvas',box),turnScene(st));st.f=f;all.push(st);f.fill(W=>W<600?3:4);seen.observe(f.c);return st};
+ const paint=()=>{for(const st of all)st.f.draw(performance.now()/1000)};
+ fcs.forEach((a,n)=>{const say=says[n];say.fc=a;
+  const on=v=>{for(const st of all)if(st.els[n])st.hot=v?n:st.hot==n?-1:st.hot;say.classList.toggle('hot',v);if(calm)paint()};
+  for(const el of[a,say]){el.addEventListener('pointerenter',e=>{if(e.pointerType!='touch')on(true)});el.addEventListener('pointerleave',()=>on(false))}
+  say.addEventListener('focus',()=>on(say.matches(':focus-visible')));say.addEventListener('blur',()=>on(false))});
+ if(calm){sec.classList.add('still');
+  stage.remove();fcs.forEach((a,n)=>{const row=document.createElement('div'),box=document.createElement('div'),txt=document.createElement('div');row.className='stage';box.className='cube';txt.className='says';says[n].classList.add('on');
+   box.append(document.createElement('canvas'),a);box.firstChild.setAttribute('aria-hidden','true');txt.append(says[n]);row.append(box,txt);sec.append(row);make(box,fcs.map((x,k)=>k==n?x:null),n)});
+  imgs.forEach(i=>i.complete&&i.naturalWidth||i.addEventListener('load',paint,{once:true}))}
+ else{const st=make($('.cube',sec),fcs,-.5);let to=-.5,grow=.6,going=false,was=0,fresh=true;
+  const aim=()=>{const b=sec.getBoundingClientRect();if(!b.height)return false;
+   if(b.top>0){const e=1-b.top/innerHeight;to=-.5*(1-smooth3((e-.35)/.65));grow=.6+.4*smooth3(e)}
+   else{const x=clamp(-b.top/(b.height-stage.offsetHeight)*3.5-.25,0,3),n=min(2,floor(x));to=n+smooth3((x-n-.2)/.6);grow=1}
+   return b.top<innerHeight&&b.bottom>0};
+  const run=now=>{const q=1-exp(-min(50,now-was)/70);was=now;st.pos+=(to-st.pos)*q;st.grow+=(grow-st.grow)*q;
+   if(abs(to-st.pos)<.0008&&abs(grow-st.grow)<.0008){st.pos=to;st.grow=grow;going=false}
+   const n=clamp(round(st.pos),0,3);says.forEach((s,k)=>s.classList.toggle('on',k==n));st.f.draw(now/1000);if(going)requestAnimationFrame(run)};
+  const move=()=>{const seenNow=aim();if(!seenNow||fresh){st.pos=to;st.grow=grow;fresh=!seenNow}if(!going&&(seenNow||to!=st.pos)){going=true;was=performance.now()-16;requestAnimationFrame(run)}};
+  addEventListener('scroll',move,{passive:true});addEventListener('resize',move)}}
+
 /* ---------- photos: violet blocks, then the picture ---------- */
 const shots=new WeakMap;
 const develop=img=>{/* paints the block version over the photo */
@@ -194,8 +263,9 @@ let now=null,running=null,pressed=null;
 /* the face someone pressed, if they can see it */
 const pressedGeom=()=>{const el=pressed;pressed=null;if(!el||!el.isConnected)return;const b=el.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return;
  if(el.matches('.face')){const o=inner.getBoundingClientRect(),g=faceGeom(main3,+el.dataset.f);return{...g,o:[g.o[0]+o.left,g.o[1]+o.top]}}
- const s=el.offsetHeight,rise=b.height-s,down=!el.matches('.up');return{o:[b.left,down?b.top:b.top+rise],u:[b.width,down?rise:-rise],v:[0,s]}};
-addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;pressed=a.matches('.face,.slab')?a:null;
+ /* a side of the turning cube, if it faces the visitor squarely enough to open */
+ const side=el.fc||el,g=side.geom;if(!g||g.u[0]<g.w*.4)return;const o=side.parentNode.getBoundingClientRect();return{...g,o:[g.o[0]+o.left,g.o[1]+o.top]}};
+addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;pressed=a.matches('.face,.fc,.say')?a:null;
  if(a.getAttribute('href')==location.hash&&now){e.preventDefault();running?.();scrollTo({top:place(now),behavior:calm?'auto':'smooth'})}});
 
 function travel(first){

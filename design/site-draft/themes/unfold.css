@@ -24,7 +24,7 @@ canvas{image-rendering:pixelated}
 ::selection{background:var(--violet);color:#000}
 :focus-visible{outline:3px solid var(--ember);outline-offset:3px}
 h1:focus{outline:none}
-h1,h2,.slab h3,.face,.nums b{font-stretch:118%;font-weight:800;letter-spacing:-.035em}
+h1,h2,.say h3,.face,.nums b{font-stretch:118%;font-weight:800;letter-spacing:-.035em}
 h1{font-size:clamp(40px,11.6vw,176px);line-height:.88}
 h2{font-size:clamp(34px,4.6vw,72px);line-height:.95;text-wrap:balance}
 h3{font-size:24px;font-weight:700;font-stretch:108%;line-height:1.12;letter-spacing:-.02em}
@@ -83,21 +83,26 @@ main{background:var(--void);position:relative}
 .nums b{display:block;font-size:calc(var(--u)*.168);line-height:1;margin-bottom:.12em;white-space:nowrap}
 .turn{display:none}
 
-/* home: the verticals are the next cubes, close enough to be photographs */
-.walls{--side:clamp(320px,27vw,470px);container-type:inline-size;display:grid;grid-template-columns:58.5fr 41.5fr;grid-auto-rows:var(--side);gap:10px 0;padding-bottom:calc(29.25vw + 40px);overflow:clip}
-.slab{position:relative;overflow:hidden;container-type:inline-size;transform:skewY(var(--iso));transform-origin:0 0;border:4px solid #fff;border-left:0}
-.slab.up{transform:skewY(calc(var(--iso)*-1));translate:0 29.25cqw;border:4px solid #fff;border-right:0;border-left:0}
-.slab .px{position:absolute;inset:0 0 auto;height:calc(var(--side) + 50cqw);transform:skewY(calc(var(--iso)*-1));transform-origin:0 0}
-.slab.up .px{margin-top:-50cqw;transform:skewY(var(--iso))}
-.slab .px img{width:100%;height:100%;object-fit:cover}
-.slab h3,.slab>span:not(.px){position:absolute;z-index:1;left:var(--g);background:#000}
-.slab h3{top:var(--g);padding:.14em .3em .16em;font-size:clamp(34px,4.1vw,78px);line-height:1}
-.slab>span:not(.px){top:calc(var(--g) + clamp(34px,4.1vw,78px)*1.3);max-width:min(30em,calc(100% - 2*var(--g)));padding:12px 16px;font-size:18px;line-height:1.35;font-weight:500}
-.slab:hover h3,.slab:focus-visible h3{background:var(--ember);color:#000}
-.slab:focus-visible{outline-offset:-10px}
-
-/* the heading sits in the space under the corner */
-@media(min-width:821px){.walls+.sec{margin-top:-11vw}}
+/* home: one cube, four sides, a quarter turn for each vertical */
+.turns{--name:clamp(34px,3.7vw,72px);height:370svh}
+.stage{position:sticky;top:0;height:100svh;padding-top:var(--head);display:grid;grid-template-columns:calc(var(--name)*7.8 + var(--g)) minmax(0,1fr);overflow:clip}
+.cube{position:relative;grid-area:1/2;min-width:0;min-height:0}
+.cube canvas{position:absolute;z-index:2;left:0;top:0;pointer-events:none}
+.fc{position:absolute;left:0;top:0;transform-origin:0 0;visibility:hidden}
+.fc img{width:100%;height:100%;object-fit:cover}
+.says{position:relative;z-index:3;grid-area:1/1;align-self:center;padding-left:var(--g)}
+.say{display:block;width:fit-content;max-width:100%;padding:.35em 0}
+.say h3{font-size:var(--name);line-height:1;color:var(--violet)}
+.say p{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s steps(6)}
+.say span{overflow:hidden;max-width:25em;font-size:18px;line-height:1.4;font-weight:500}
+.say span::before,.say span::after{content:"";display:block;height:12px}
+.say.on h3{color:#fff}
+.say.on p{grid-template-rows:1fr}
+.say:is(:hover,:focus-visible,.hot) h3{color:var(--ember)}
+/* reduced motion: four cubes, already turned */
+.turns.still{height:auto}
+.still .stage{position:relative;height:auto;min-height:0;padding-top:0;margin-top:clamp(40px,8vw,110px)}
+.still .cube{height:clamp(320px,50vw,720px)}
 
 /* ---------- sections ---------- */
 .sec{padding:clamp(72px,9vw,140px) var(--g) 0}
@@ -400,12 +405,17 @@ a.pcard:hover .tg,.pcard:not(.on)>button:hover .tg{color:var(--deep)}
   header nav{position:fixed;inset:var(--head) 0 0;display:none;flex-direction:column;gap:0;padding:8px var(--g) 24px;background:#000;overflow:auto}
   .op nav{display:flex}
   header nav a{padding:.36em 0;border-bottom:3px solid #fff;font-size:min(11.5vw,56px);font-weight:800;font-stretch:118%;letter-spacing:-.035em;line-height:1.05}
-  .walls{--side:330px;grid-template-columns:1fr;padding-bottom:calc(50vw + 24px);gap:8px;margin-top:20px}
-  .slab.up{transform:skewY(var(--iso));translate:none}
-  .slab.up .px{margin-top:0;transform:skewY(calc(var(--iso)*-1))}
-  .slab,.slab.up{border-inline:0}
-  .slab h3{font-size:38px}
-  .slab>span:not(.px){top:68px;font-size:16px}
+  .turns{--name:min(11vw,52px)}
+  .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  .cube{grid-area:1/1}
+  .says{grid-area:2/1;align-self:end;padding:0 var(--g) 28px}
+  .say{padding:5px 0}
+  .say p{transition:none}
+  .say span{font-size:16px}
+  .say.on span{min-height:84px}
+  .say span::before,.say span::after{height:8px}
+  .still .cube{height:calc(75vw + 40px)}
+  .still .says{padding-bottom:0}
   .top{min-height:82svh}
   .logos{--s:52px;--m:34px}
   .pc{width:42vw;height:96px;padding:0 14px}
