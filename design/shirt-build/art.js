@@ -1,7 +1,7 @@
 /* Titles printed like the club shirt: chunky letters bent between two waves, with worn ink. */
 const INK='#f3ecdc',Z=200;
 const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();
-const wear=(q,w,h)=>{q.globalCompositeOperation='destination-out';for(let i=0;i<w*h/2600;i++){const x=rnd()*w,y=rnd()*h,k=rnd();q.globalAlpha=.25+rnd()*.5;q.fillRect(x,y,k<.7?1.5:2.5,k<.7?4+rnd()*22:2.5)}q.globalAlpha=1;q.globalCompositeOperation='source-over'};
+const wear=(q,w,h)=>{q.globalCompositeOperation='destination-out';for(let i=0;i<w*h/8500;i++){const x=rnd()*w,y=rnd()*h,k=rnd();q.globalAlpha=.15+rnd()*.3;q.fillRect(x,y,k<.7?1.5:2,k<.7?4+rnd()*12:2)}q.globalAlpha=1;q.globalCompositeOperation='source-over'};
 const word=t=>{const c=document.createElement('canvas'),q=c.getContext('2d'),set=()=>{q.font='400 '+Z+'px "Bakbak One"';q.fillStyle=q.strokeStyle=INK;q.lineJoin='round';q.lineWidth=9;try{q.letterSpacing='3px'}catch{}};set();const m=q.measureText(t),h=Math.ceil(q.measureText('H').actualBoundingBoxAscent);c.width=Math.ceil(m.width)+12;c.height=h+14;set();q.fillText(t,6,h+7);q.strokeText(t,6,h+7);wear(q,c.width,c.height);return c};
 /* pixel art: dotted shading, thick outlines, light top / mid left / dark right */
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,BY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],hex=(...a)=>a.map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)));
