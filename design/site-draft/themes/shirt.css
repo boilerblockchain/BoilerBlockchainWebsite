@@ -107,3 +107,5 @@ header>a.btn.btn.btn{font-size:15px;line-height:1;padding:9px 14px;border-radius
 @media(min-width:821px) and (max-width:1250px){#v-defi .parts.gx{grid-template-columns:1fr 1fr;gap:22px 32px}}
 @media(max-width:820px){#v-defi .sec.sec:has(>.parts.gx){padding-top:34px;padding-bottom:38px}#v-defi .parts.gx{gap:26px}}
 @media(min-width:1251px) and (max-width:1400px){#v-defi .parts.gx{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}#v-defi .parts.gx>div{padding-left:80px;font-size:17px}#v-defi .parts.gx canvas{width:68px!important}#v-defi .parts.gx h3{font-size:24px}}
+/* laptops: the numbers bar sits at the bottom of the first screen, with more room around the title */
+@media(min-width:821px) and (max-width:1800px){#v-home .bh.bh{min-height:clamp(300px,calc(100svh - 252px),840px);padding-top:clamp(20px,calc((100svh - 780px)*.4 + 20px),110px)}}
