@@ -14,12 +14,11 @@
 #v-about .car .tw,#v-about .car .ip,#v-about .car .ctl button,#v-about .car .tw .rd,#v-about .car .vp,#v-about .car img:not(.rg img,.wh img){border-radius:0!important}
 #v-about .car+.sec{padding-top:80px!important}
 @media(max-width:1300px){#v-about .desk .tm{grid-template-columns:repeat(4,minmax(0,1fr))}}
-/* phones: no windows. The three sections share one heading style, the same edges and the same two-column squares. */
+/* phones: no windows. The three sections share one heading style and the same edges; X and Instagram scroll sideways with cards of one width. */
 @media(max-width:820px){#v-about .desk.desk,#v-about .car.car{padding:56px 0 0!important}#v-about .desk.desk{padding-top:40px!important}#v-about .win.win{border:0;box-shadow:none;padding:0;background:none}
 #v-about .bar.bar{height:auto;padding:0 20px;border:0;background:none;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}#v-about .bar i{display:none}
 #v-about .bar.bar h2{font:400 34px/1 var(--dsp)!important;text-transform:uppercase!important;margin:0!important;padding:0;background:none}#v-about .bar.bar .all{font:600 16px/1.4 "Bai Jamjuree",Arial,sans-serif!important;padding:4px 0;background:none;flex:0 0 100%;position:static;text-align:left}
 #v-about .desk .tm.tm{grid-template-columns:1fr 1fr;padding:20px 20px 0;gap:24px 14px}
 #v-about .car .rail.rail{padding:20px 20px 0;scroll-padding:0 20px;gap:14px!important}#v-about .car .ctl.ctl{padding:16px 20px 0}
-#v-about .on-insta .rail.rail{display:grid;grid-template-columns:1fr 1fr;gap:14px;overflow:visible}#v-about .on-insta .ip.ip{width:auto;min-width:0;margin:0;padding:0;border:0;background:none;display:block}#v-about .on-insta .ip:nth-child(n+7){display:none}
-#v-about .on-insta :is(.ih,.vm,.ac,.cp2,.mo,.ctl){display:none!important}#v-about .on-insta .ip>a{display:block}#v-about .on-insta .ip .im{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+#v-about .car .rail.rail>*{width:min(320px,82vw)}
 #v-about .car+.sec{padding-top:56px!important}}
