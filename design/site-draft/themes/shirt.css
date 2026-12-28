@@ -116,3 +116,5 @@ header>a.btn.btn.btn{font-size:15px;line-height:1;padding:9px 14px;border-radius
 #v-education .top.top{padding-bottom:222px;margin-bottom:44px}@media(max-width:820px){#v-education .top.top{padding-bottom:142px;margin-bottom:28px}}
 /* phones: a taller strip of cubes above the numbers */
 @media(max-width:820px){.bh.bh{padding-bottom:124px}}
+/* Development: project cards say what each one does; the technologies are on the projects page */
+#v-development .pcard .tg{display:none}
