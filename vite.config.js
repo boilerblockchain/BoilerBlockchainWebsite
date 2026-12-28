@@ -37,6 +37,9 @@ function redesignHome() {
         `<meta property="og:url" content="${SITE}"><meta property="og:image" content="${SITE}share-train.png">` +
         '<meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' +
         '<meta property="og:image:alt" content="Boiler Blockchain, with a purple train pulling blocks into the sunset">' +
+        // iMessage plays this in the link preview (made by design/shirt-build/share-loop.py).
+        `<meta property="og:video" content="${SITE}share-train.mp4"><meta property="og:video:secure_url" content="${SITE}share-train.mp4">` +
+        '<meta property="og:video:type" content="video/mp4"><meta property="og:video:width" content="1200"><meta property="og:video:height" content="630">' +
         `<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${SITE}share-train.png">`;
       const live = html
         .replace(/<title>[^<]*<\/title>/, () => head)
