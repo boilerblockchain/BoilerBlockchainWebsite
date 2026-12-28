@@ -1,6 +1,7 @@
 /* About Us. No checkers here: a falling-blocks game plays in the background of the opening (shirt-build/tetris.js). */
 #v-about .stk{display:none!important}
 #v-about .top.top{padding-bottom:236px}#v-about .top p,#v-about .fsay{width:fit-content}
+#v-about .top p:has(+p){font-weight:700}#v-about .top p+p{margin-top:14px!important;text-wrap:balance}
 #v-about .fall.fall{position:absolute;inset:0;z-index:2}#v-about .fsay{z-index:3}
 #v-about .fall canvas{position:absolute!important;inset:auto 0 0;width:100%!important;height:100%!important;max-width:none;margin:0!important;cursor:pointer;touch-action:manipulation}
 #v-about .fall.on canvas{touch-action:none}
