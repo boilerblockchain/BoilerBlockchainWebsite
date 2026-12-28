@@ -1,7 +1,7 @@
 
 /* About Us: a falling-blocks game that plays itself; tap the bricks to take over. On computers it is the ground under the title, edge to edge, and pieces fall in front of the words. On phones it closes the page. Styles in themes/about.css */
 {const A=document.querySelector('#v-about'),T=A.querySelector('.top'),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
-const box=el('div','fall'),cv=document.createElement('canvas'),bar=el('div','fsay'),go=el('button','fgo','Tap the bricks to play'),say=el('span','fsc'),pad=el('div','fpad'),g=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const box=el('div','fall'),cv=document.createElement('canvas'),bar=el('div','fsay'),go=el('button','fgo','Tap the blocks to play'),say=el('span','fsc'),pad=el('div','fpad'),g=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 go.type='button';say.setAttribute('role','status');cv.setAttribute('aria-hidden','true');bar.append(say,go,el('span','fhow','Arrows move and turn, space drops'));box.append(cv);const end=el('section','fend');end.setAttribute('aria-label','Brick game');[...A.querySelectorAll(':scope>section')].pop().after(end);T.append(bar,box,pad);
 /* each piece: its cells in a square of side n */
 const P=[[4,[[0,1],[1,1],[2,1],[3,1]]],[2,[[0,0],[1,0],[0,1],[1,1]]],[3,[[1,0],[0,1],[1,1],[2,1]]],[3,[[1,0],[2,0],[0,1],[1,1]]],[3,[[0,0],[1,0],[1,1],[2,1]]],[3,[[0,0],[0,1],[1,1],[2,1]]],[3,[[2,0],[0,1],[1,1],[2,1]]]];
@@ -27,7 +27,7 @@ g.fillStyle=K;g.fillRect(X-2,Y-2,w+4,h+4);g.fillStyle=I;g.fillRect(X,Y,w,h);
 if(k==0){r(1,1,6,6,K);r(2,2,4,4,I)}else if(k==1){r(1,1,6,6,K)}else if(k==2){r(3,3,2,2,K)}else if(k==3){for(let i=0;i<9;i++)r(1+i%3*2+(i/3|0)%2,1+(i/3|0)*2,1,1,K)}else if(k==5){r(1,1,6,6,K);r(3,3,2,2,I)}else if(k==6){r(1,1,6,1,K);r(1,1,1,6,K)}};
 const draw=()=>{if(!s)return;g.clearRect(0,0,C*s,R*s);B.forEach((r,y)=>{if(flash?.ls.includes(y)&&flash.n%2)return;r.forEach((k,x)=>{if(k>=0)brick(x,y,k)})});
 if(p){if(mode=='play'){let y=p.y;while(fits(p,p.x,y+1))y++;g.strokeStyle=ink();g.globalAlpha=.45;g.lineWidth=2;p.c.forEach(([a,b])=>b+y>=0&&g.strokeRect((a+p.x)*s+2,(b+y)*s+2,s-6,s-6));g.globalAlpha=1}p.c.forEach(([a,b])=>brick(a+p.x,b+p.y,p.k))}};
-const tell=()=>{box.classList.toggle('on',mode=='play');A.classList.toggle('playing',mode=='play');go.textContent=mode=='play'?'Stop':mode=='over'?'Play again':'Tap the bricks to play';say.textContent=mode=='idle'?'':(mode=='over'?'Game over. ':'')+'Lines '+lines+'  Score '+score};
+const tell=()=>{box.classList.toggle('on',mode=='play');A.classList.toggle('playing',mode=='play');go.textContent=mode=='play'?'Stop':mode=='over'?'Play again':'Tap the blocks to play';say.textContent=mode=='idle'?'':(mode=='over'?'Game over. ':'')+'Lines '+lines+'  Score '+score};
 const spawn=()=>{p=deal();if(!fits(p)){if(mode=='play'){p=null;mode='over';over=performance.now();tell()}else seed()}else if(mode=='idle')aim=think(p)};
 const land=()=>{put(p);const top=p.c.some(([,b])=>b+p.y<0),ls=rows();p=null;if(ls.length){flash={ls,n:0};if(mode=='play'){lines+=ls.length;score+=[0,100,300,500,800][ls.length];tell()}}else if(top&&mode=='play'){mode='over';over=performance.now();tell()}else if(top)seed()};
 const pace=()=>mode=='play'?Math.max(110,620-lines*22):85;
