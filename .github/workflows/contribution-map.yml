@@ -1,0 +1,34 @@
+# Refreshes the GitHub contribution map on the Development page once a week.
+# Saturday night (UTC), so the newest column is a full week. Can also be run by hand from the Actions tab.
+name: Contribution map
+on:
+  schedule:
+    - cron: '17 22 * * 6'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: contribution-map
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node design/shirt-build/contrib.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: node design/shirt-build/build.mjs
+      - name: Save the new map
+        run: |
+          git add design/shirt-build/contrib.json design/site-draft/site-mockup-5.html
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh the contribution map'
+          git pull --rebase origin main
+          git push origin HEAD:main
