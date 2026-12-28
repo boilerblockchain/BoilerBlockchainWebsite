@@ -111,10 +111,18 @@ header>a.btn.btn.btn{font-size:15px;line-height:1;padding:9px 14px;border-radius
 @media(min-width:821px) and (max-width:1800px){#v-home .bh.bh{min-height:clamp(300px,calc(100svh - 252px),840px);padding-top:clamp(20px,calc((100svh - 780px)*.4 + 20px),110px)}}
 /* Development: room for the seven rows of the contribution map */
 #v-development .top.top{padding-bottom:calc(100vw/53*7 + 34px)}@media(max-width:820px){#v-development .top.top{padding-bottom:calc(100vw/26*7 + 26px)}}
-.mapcap{margin:0;padding:8px 48px 0;font-size:13px;line-height:1.4;text-align:right;color:var(--ink);opacity:.5}@media(max-width:820px){.mapcap{padding:8px 20px 0;font-size:12px}}
 /* Education: room for the bookshelf (eighteen blocks tall), and a gap before the cream box */
 #v-education .top.top{padding-bottom:222px;margin-bottom:44px}@media(max-width:820px){#v-education .top.top{padding-bottom:142px;margin-bottom:28px}}
 /* phones: a taller strip of cubes above the numbers */
 @media(max-width:820px){.bh.bh{padding-bottom:124px}}
 /* Development: project cards say what each one does; the technologies are on the projects page */
 #v-development .pcard .tg{display:none}
+/* Development: the little train stands on the GitHub map, which is seven squares tall (53 across on computers, 26 on phones) */
+#v-development .top .choo.choo{position:absolute!important;inset:auto 48px calc(100vw / 53 * 7) auto;width:120px;height:102px;margin:0;padding:0;border:0;border-radius:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#v-development .choo canvas{position:absolute;left:0;bottom:0;width:120px!important;height:150px!important;max-width:none;margin:0!important;pointer-events:none;image-rendering:pixelated}
+#v-development .choo:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+/* what it says when tapped: a square-cornered bubble to its left */
+#v-development .top .chat.chat{position:absolute!important;inset:auto 180px calc(100vw / 53 * 7 + 44px) auto;z-index:2;padding:10px 14px;background:var(--ink);color:var(--bg);font-size:16px;line-height:1.3;font-weight:600;white-space:nowrap}
+#v-development .chat:empty{display:none}#v-development .chat:after{content:"";position:absolute;left:100%;bottom:8px;width:6px;height:12px;background:var(--ink);box-shadow:6px 3px 0 -3px var(--ink)}
+@media(max-width:1080px){#v-development .top.top{padding-bottom:calc(100vw / 53 * 7 + 160px)}}
+@media(max-width:820px){#v-development .top.top{padding-bottom:calc(100vw / 26 * 7 + 104px)}#v-development .top .choo.choo{right:16px;bottom:calc(100vw / 26 * 7);width:80px;height:68px}#v-development .choo canvas{width:80px!important;height:100px!important}#v-development .top .chat.chat{right:108px;bottom:calc(100vw / 26 * 7 + 26px);font-size:15px;padding:8px 12px}}
