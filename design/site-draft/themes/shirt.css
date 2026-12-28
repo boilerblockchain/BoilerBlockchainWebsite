@@ -112,3 +112,5 @@ header>a.btn.btn.btn{font-size:15px;line-height:1;padding:9px 14px;border-radius
 /* Development: room for the seven rows of the contribution map */
 #v-development .top.top{padding-bottom:calc(100vw/53*7 + 34px)}@media(max-width:820px){#v-development .top.top{padding-bottom:calc(100vw/26*7 + 26px)}}
 .mapcap{margin:0;padding:8px 48px 0;font-size:13px;line-height:1.4;text-align:right;color:var(--ink);opacity:.5}@media(max-width:820px){.mapcap{padding:8px 20px 0;font-size:12px}}
+/* Education: room for the bookshelf (eighteen blocks tall), and a gap before the cream box */
+#v-education .top.top{padding-bottom:222px;margin-bottom:44px}@media(max-width:820px){#v-education .top.top{padding-bottom:142px;margin-bottom:28px}}
