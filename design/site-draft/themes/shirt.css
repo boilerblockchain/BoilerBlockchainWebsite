@@ -134,3 +134,5 @@ header>a.btn.btn.btn{font-size:15px;line-height:1;padding:9px 14px;border-radius
 @media(min-width:821px){main .jn.jn{max-width:none;padding:26px 48px 0}.jn>p{max-width:44em;text-wrap:balance}.jn .jg{margin-top:56px}main .jn .jg h2{margin:0 0 24px}.jn .fin{display:flex;justify-content:space-between;align-items:center;gap:32px}.jn .fin .btn{margin:0;flex:none}
 .jn .mt{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 32px}main .jn .jg .mt h2{margin:0}.jn .hw{margin-top:56px}
 main .jn ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}main .jn .hw li{padding:56px 0 0}main .jn .hw li::before{top:0}main .jn .hw li::after{left:48px;right:-28px;top:17px;bottom:auto;width:auto;height:2px}}
+/* numbers bar: when the DormDAO label needs two lines, its column narrows with it, so the four numbers stay evenly spaced */
+@media(min-width:821px) and (max-width:959px){.nums>div:nth-child(2){max-width:9.5em}}
